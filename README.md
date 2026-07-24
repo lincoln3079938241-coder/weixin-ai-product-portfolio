@@ -27,4 +27,4 @@
 
 ## 安全
 
-仓库不应包含 `.env`、API Key、Token、Cookie、Session、个人数据库或原始招聘数据。公开联系邮箱当前使用 GitHub commit 中的 noreply 地址，投递前建议替换为本人常用求职邮箱。
+仓库不应包含 `.env`、API Key、Token、Cookie、Session、个人数据库或原始招聘数据。公开联系邮箱为 `Lincoln3079938241@163.com`；不公开手机号、出生年月、政治面貌或其他非必要个人信息。
