@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.db
+*.sqlite
+*.sqlite3
+node_modules/
+.pytest_cache/
+__pycache__/
+work/
