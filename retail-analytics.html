@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="零售决策分析案例：259万条交易、活动触达、购物篮关联与需求预测。">
+  <title>Retail Decision Analytics｜陈蔚昕</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="index.html#analytics"><span class="brand-mark">WX</span><span>返回作品集</span></a><nav><a href="#evidence">证据</a><a href="#boundary">边界</a></nav></header>
+  <main class="case-main">
+    <section class="case-hero">
+      <div><p class="eyebrow">RETAIL · REPRODUCIBLE DECISION SYSTEM</p><h1>Retail<br>Decision Analytics<span>零售决策分析</span></h1><p class="lead">把客户分群、活动触达、购物篮关联与短期预测连接为一条决策链，而不是四个孤立模型。</p><div class="metric-row"><span><b>2.60M</b> 交易</span><span><b>0.826</b> ROC-AUC</span><span><b>3.79×</b> 观察响应提升</span><span><b>9.30%</b> WAPE</span></div></div>
+      <figure><img src="assets/nus/retail-campaign-lift.png" alt="活动模型累计响应捕获和十分位响应图"><figcaption>按家庭分组的测试集结果 · 2,096 条活动记录 / 476 个未见家庭</figcaption></figure>
+    </section>
+    <section class="case-section" id="evidence"><p class="eyebrow">DECISION EVIDENCE</p><h2>三个问题，一套可复现证据</h2><div class="case-grid"><article><h3>谁值得优先触达？</h3><p>随机森林在未见家庭上取得 0.826 ROC-AUC；最高评分十分位响应率 45.24%，为测试基线的 3.79 倍。</p></article><article><h3>哪些品类值得组合测试？</h3><p>MEAT → SEAFOOD-PCKGD 的 lift 为 2.62。它是实验假设，不是因果结论。</p></article><article><h3>预测需要多复杂？</h3><p>5 个高销售品类、8 周留出中，Seasonal Naive 以 9.30% WAPE 成为整体最佳基线。</p></article></div></section>
+    <section class="case-section"><p class="eyebrow">METHOD</p><h2>验证设计比模型名称更重要</h2><table class="case-table"><tr><th>模块</th><th>设计</th><th>诚实解释</th></tr><tr><td>活动模型</td><td>按 household 分组留出；同时报告 AUC、PR-AUC、Brier、F1、lift</td><td>预测“会响应”，不证明“因活动而响应”</td></tr><tr><td>客群分层</td><td>缩放后比较 k=2…6；k=4 silhouette 0.171，k=2 为 0.271</td><td>四类用于业务表达；随机种子最低 ARI 0.962，但分离仍弱</td></tr><tr><td>购物篮</td><td>肉类—包装海鲜 lift 2.62；MEAT→海鲜 confidence 仅 8.43%</td><td>只作为 A/B 陈列假设</td></tr><tr><td>预测</td><td>严格按时间保留最后 8 周；比较三类基线</td><td>复杂度只有反复击败简单基线才有价值</td></tr></table></section>
+    <section class="case-section" id="boundary"><p class="eyebrow">SCOPE & NEXT</p><h2>从排名模型到增量价值</h2><div class="case-callout"><b>下一步：</b>增加随机对照组和 uplift modeling，以利润、触达成本和容量选择阈值；采用 rolling-origin 预测回测；验证客群稳定性。原始课程数据和含个人信息的报告均未进入公开仓库。</div><p lang="en"><b>English summary.</b> A reproducible retail decision pipeline over 2.6M transactions. Household-grouped validation achieved 0.826 ROC-AUC and 3.79× top-decile response lift; Seasonal Naive won the forecast benchmark at 9.30% WAPE. Predictive response, association, and causal incrementality are explicitly separated.</p></section>
+  </main>
+  <footer class="case-footer"><a href="https://github.com/lincoln3079938241-coder/retail-decision-analytics" target="_blank" rel="noopener">查看 GitHub Source →</a><a href="index.html#analytics">返回作品集 →</a></footer>
+</body>
+</html>

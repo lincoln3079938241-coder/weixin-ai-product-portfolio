@@ -16,6 +16,7 @@
     </a>
     <nav aria-label="主要导航">
       <a href="#work">项目</a>
+      <a href="#analytics">数据分析</a>
       <a href="#method">方法</a>
       <a href="#contact">联系</a>
       <a class="nav-cta" href="assets/Chen-Weixin-AI-Product-Portfolio.pdf">PDF</a>
@@ -272,6 +273,52 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="section analytics-section" id="analytics" aria-labelledby="analytics-title">
+      <div class="section-heading analytics-heading">
+        <div>
+          <p class="eyebrow">DECISION ANALYTICS · REPRODUCIBLE CASES</p>
+          <h2 id="analytics-title">从数据到决策证据</h2>
+        </div>
+        <p>第三条能力线：把复杂数据变成可复现、可追问的决策证据。不把相关性写成因果，不声称未经验证的业务结果。</p>
+      </div>
+      <div class="analytics-grid">
+        <article class="analytics-card featured">
+          <img src="assets/nus/retail-campaign-lift.png" alt="零售活动模型的累计响应捕获与十分位响应率图">
+          <div class="analytics-card-body">
+            <p class="eyebrow">01 · RETAIL DECISION ANALYTICS</p>
+            <h3>259 万条交易，连接触达、连带销售与需求计划</h3>
+            <p>按家庭分组验证活动模型；公开客群分离度、规则 confidence 与预测基线的局限。</p>
+            <div class="metric-row"><span><b>0.826</b> ROC-AUC</span><span><b>3.79×</b> Top-decile lift</span><span><b>9.30%</b> WAPE</span></div>
+            <a class="text-link" href="retail-analytics.html">查看完整案例 →</a>
+            <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+        <article class="analytics-card">
+          <img src="assets/nus/energy-forecast.png" alt="新加坡月度峰值用电量的24个月留出预测图">
+          <div class="analytics-card-body">
+            <p class="eyebrow">02 · ENERGY FORECASTING</p>
+            <h3>新加坡月度峰值需求预测</h3>
+            <p>从 34 个工作表构建月度序列，对最后 24 个月做时间留出并比较季节基线。</p>
+            <div class="metric-row"><span><b>107.8 MW</b> MAE</span><span><b>1.40%</b> MAPE</span></div>
+            <a class="text-link" href="energy-forecasting.html">查看完整案例 →</a>
+            <a class="text-link" href="https://github.com/lincoln3079938241-coder/singapore-energy-forecasting" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+        <article class="analytics-card">
+          <img src="assets/nus/netflix-topics.png" alt="流媒体应用负面评论的五个探索性主题及其占比图">
+          <div class="analytics-card-body">
+            <p class="eyebrow">03 · SYNTHETIC MODEL AUDIT</p>
+            <h3>流媒体留存模型审计</h3>
+            <p>合成流失表与评论表保持分轨；用派生字段排除和行为消融解释异常高分。</p>
+            <div class="metric-row"><span><b>0.998</b> ROC-AUC*</span><span><b>0.649</b> Ablation AUC</span></div>
+            <a class="text-link" href="streaming-retention.html">查看完整案例 →</a>
+            <a class="text-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="evidence-note">* 明确标注的合成数据留出结果；无时间戳，不能代表真实 Netflix 或生产泛化。</p>
     </section>
 
     <section class="section method" id="method" aria-labelledby="method-title">
