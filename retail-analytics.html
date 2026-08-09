@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="零售决策分析案例：259万条交易、活动触达、购物篮关联与需求预测。">
+  <meta name="description" content="零售决策分析：连接客户价值、行为、响应与推荐的可复现案例。">
+  <meta property="og:title" content="Retail Decision Analytics｜陈蔚昕">
+  <meta property="og:description" content="家庭分组验证、活动前价值层级与品类偏好的非因果决策证据。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Retail Decision Analytics｜陈蔚昕</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,12 +15,17 @@
   <header class="site-header"><a class="brand" href="index.html#analytics"><span class="brand-mark">WX</span><span>返回作品集</span></a><nav><a href="#evidence">证据</a><a href="#boundary">边界</a></nav></header>
   <main class="case-main">
     <section class="case-hero">
-      <div><p class="eyebrow">RETAIL · REPRODUCIBLE DECISION SYSTEM</p><h1>Retail<br>Decision Analytics<span>零售决策分析</span></h1><p class="lead">把客户分群、活动触达、购物篮关联与短期预测连接为一条决策链，而不是四个孤立模型。</p><div class="metric-row"><span><b>2.60M</b> 交易</span><span><b>0.826</b> ROC-AUC</span><span><b>3.79×</b> 观察响应提升</span><span><b>9.30%</b> WAPE</span></div></div>
-      <figure><img src="assets/nus/retail-campaign-lift.png" alt="活动模型累计响应捕获和十分位响应图"><figcaption>按家庭分组的测试集结果 · 2,096 条活动记录 / 476 个未见家庭</figcaption></figure>
+      <div><p class="eyebrow">RETAIL · REPRODUCIBLE DECISION SYSTEM</p><h1>Retail<br>Decision Analytics<span>客户价值 → 行为 → 响应 → 推荐</span></h1><p class="lead">把客户价值、购买行为、活动响应与推荐场景连接为一条可验证决策链；预测响应、观察关联与因果增量严格分开。</p><div class="metric-row"><span><b>2.60M</b> 交易</span><span><b>0.826</b> ROC-AUC</span><span><b>7.78→16.65%</b> 观察响应</span><span><b>1.26–1.47</b> 品类指数</span></div></div>
+      <figure><img src="assets/nus/retail-value-response.png" alt="活动前客户价值层级与观察响应率"><figcaption>活动前价值层级 · 家庭聚类 bootstrap 区间 · 非因果结果</figcaption></figure>
     </section>
-    <section class="case-section" id="evidence"><p class="eyebrow">DECISION EVIDENCE</p><h2>三个问题，一套可复现证据</h2><div class="case-grid"><article><h3>谁值得优先触达？</h3><p>随机森林在未见家庭上取得 0.826 ROC-AUC；最高评分十分位响应率 45.24%，为测试基线的 3.79 倍。</p></article><article><h3>哪些品类值得组合测试？</h3><p>MEAT → SEAFOOD-PCKGD 的 lift 为 2.62。它是实验假设，不是因果结论。</p></article><article><h3>预测需要多复杂？</h3><p>5 个高销售品类、8 周留出中，Seasonal Naive 以 9.30% WAPE 成为整体最佳基线。</p></article></div></section>
-    <section class="case-section"><p class="eyebrow">METHOD</p><h2>验证设计比模型名称更重要</h2><table class="case-table"><tr><th>模块</th><th>设计</th><th>诚实解释</th></tr><tr><td>活动模型</td><td>按 household 分组留出；同时报告 AUC、PR-AUC、Brier、F1、lift</td><td>预测“会响应”，不证明“因活动而响应”</td></tr><tr><td>客群分层</td><td>缩放后比较 k=2…6；k=4 silhouette 0.171，k=2 为 0.271</td><td>四类用于业务表达；随机种子最低 ARI 0.962，但分离仍弱</td></tr><tr><td>购物篮</td><td>肉类—包装海鲜 lift 2.62；MEAT→海鲜 confidence 仅 8.43%</td><td>只作为 A/B 陈列假设</td></tr><tr><td>预测</td><td>严格按时间保留最后 8 周；比较三类基线</td><td>复杂度只有反复击败简单基线才有价值</td></tr></table></section>
-    <section class="case-section" id="boundary"><p class="eyebrow">SCOPE & NEXT</p><h2>从排名模型到增量价值</h2><div class="case-callout"><b>下一步：</b>增加随机对照组和 uplift modeling，以利润、触达成本和容量选择阈值；采用 rolling-origin 预测回测；验证客群稳定性。原始课程数据和含个人信息的报告均未进入公开仓库。</div><p lang="en"><b>English summary.</b> A reproducible retail decision pipeline over 2.6M transactions. Household-grouped validation achieved 0.826 ROC-AUC and 3.79× top-decile response lift; Seasonal Naive won the forecast benchmark at 9.30% WAPE. Predictive response, association, and causal incrementality are explicitly separated.</p></section>
+
+    <section class="case-section" id="evidence"><p class="eyebrow">DECISION EVIDENCE</p><h2>三类证据，服务不同决策</h2><div class="case-grid"><article><h3>响应排序</h3><p>随机森林在未见家庭上取得 0.826 ROC-AUC；最高评分十分位的观察响应 lift 为 3.79×。</p></article><article><h3>活动前价值层级</h3><p>低、中、高价值家庭的观察响应率依次为 7.78%、12.57%、16.65%；区间按 household 聚类 bootstrap 估计。</p></article><article><h3>客群 × 品类</h3><p>高价值客群在关键品类上的指数为 1.26–1.47，用于优先级与推荐假设，不代表因果偏好。</p></article></div></section>
+
+    <section class="case-section"><p class="eyebrow">VISUAL EVIDENCE</p><h2>从响应排名到客群推荐</h2><div class="case-figure-grid"><figure><img src="assets/nus/retail-campaign-lift.png" alt="活动响应模型的累计捕获与十分位观察响应率"><figcaption>家庭分组留出：响应排序与十分位观察 lift</figcaption></figure><figure><img src="assets/nus/retail-segment-category.png" alt="客户分群与品类购买指数热力图"><figcaption>客群 × 品类指数：用于推荐与测试优先级</figcaption></figure></div></section>
+
+    <section class="case-section"><p class="eyebrow">METHOD</p><h2>验证设计比模型名称更重要</h2><table class="case-table"><tr><th>模块</th><th>设计</th><th>诚实解释</th></tr><tr><td>活动响应</td><td>按 household 分组留出；报告 AUC、PR-AUC、Brier、F1 与 lift</td><td>预测“会响应”，不证明“因活动而响应”</td></tr><tr><td>价值层级</td><td>仅用活动前交易构建层级；响应率区间采用 household 聚类 bootstrap</td><td>7.78% → 12.57% → 16.65% 是观察差异，不是 uplift</td></tr><tr><td>品类推荐</td><td>比较客群内品类份额与总体份额；关键指数 1.26–1.47</td><td>用于优先级和实验假设，不证明因果偏好</td></tr><tr><td>购物篮 / 预测</td><td>关联规则只作组合测试假设；预测严格保留最后 8 周并比较简单基线</td><td>Seasonal Naive 整体 WAPE 9.30%；复杂度需持续击败基线</td></tr></table></section>
+
+    <section class="case-section" id="boundary"><p class="eyebrow">SCOPE & NEXT</p><h2>把观察价值推进到增量价值</h2><div class="case-callout"><b>边界：</b>当前结果支持客户排序、价值分层和推荐假设，但没有随机对照，因此不声称因果 uplift。下一步需要随机对照组、利润与触达成本约束及 uplift modeling。公开仓库不包含 household/customer 标识，也不发布 household-level 中间表。</div><p lang="en"><b>English summary.</b> A reproducible retail decision pipeline over 2.60M transactions. Household-grouped validation achieved 0.826 ROC-AUC and 3.79× observed top-decile lift. Pre-campaign value tiers showed 7.78%, 12.57%, and 16.65% observed response, while segment-category indices ranged from 1.26 to 1.47. These are predictive and associational—not causal uplift—results.</p></section>
   </main>
   <footer class="case-footer"><a href="https://github.com/lincoln3079938241-coder/retail-decision-analytics" target="_blank" rel="noopener">查看 GitHub Source →</a><a href="index.html#analytics">返回作品集 →</a></footer>
 </body>
