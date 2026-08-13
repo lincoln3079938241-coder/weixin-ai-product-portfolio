@@ -1,6 +1,6 @@
-# 陈蔚昕 · AI × Data × Product 作品集
+# 陈蔚昕 · AI × Data × Product Portfolio
 
-面向“AI产品经理 / AI创新产品”校招岗位的公开作品集，包含：
+围绕 AI applications、data analytics、data products、product thinking、automation 与 decision analytics 展示可迁移问题解决能力的公开作品集，包含：
 
 - Auto-LifeOS：AI Agent 饮食建议与家庭库存管理公开 Demo；
 - 2027届秋招岗位雷达：数据自动化、规则筛选与信息管理产品；
