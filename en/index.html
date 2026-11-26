@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A collection of AI workflows, data systems and modeling projects by Weixin Chen, with implementation details, tests and evaluation results.">
-  <title>Projects | Weixin Chen</title>
+  <meta name="description" content="AI workflows, data systems and applied modeling. Each project documents how it works, how it was tested, and where its results apply.">
+  <title>Project Portfolio | Weixin Chen</title>
   <link rel="canonical" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/en/">
   <link rel="alternate" hreflang="zh-CN" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/">
   <link rel="alternate" hreflang="en" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/en/">
   <link rel="alternate" hreflang="x-default" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Projects | Weixin Chen">
-  <meta property="og:description" content="A collection of AI workflows, data systems and modeling projects by Weixin Chen, with implementation details, tests and evaluation results.">
+  <meta property="og:title" content="Project Portfolio | Weixin Chen">
+  <meta property="og:description" content="AI workflows, data systems and applied modeling. Each project documents how it works, how it was tested, and where its results apply.">
   <meta property="og:url" content="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/en/">
-  <meta property="og:locale" content="en_US">
   <link rel="stylesheet" href="../portfolio.css">
+  <script defer src="../scripts/project-index.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -23,98 +23,95 @@
       <a class="portfolio-brand" href="#top"><span class="brand-glyph" aria-hidden="true">WX</span>Weixin Chen</a>
       <nav aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a class="language-link" href="../" lang="zh-CN" hreflang="zh-CN" aria-label="切换至中文">中文</a>
+        <a href="https://github.com/lincoln3079938241-coder">GitHub ↗</a>
+        <a class="language-link" href="../" lang="zh-CN" hreflang="zh-CN" aria-label="Switch to Chinese">中文</a>
       </nav>
     </div>
   </header>
   <main id="main" class="portfolio-shell">
     <section class="portfolio-intro" aria-labelledby="title">
-      <h1 id="title">Project Portfolio</h1>
-      <p>AI workflows, data systems and applied modeling. Each project documents its implementation, the choices behind it and how it was evaluated.</p>
-    </section>
-    <section class="portfolio-section" id="projects" aria-labelledby="featured-title">
-      <h2 id="featured-title">Featured projects</h2>
-      <div class="project-grid project-grid--featured">
-      <article class="project-card project-card--auto" id="work">
-        <div class="project-visual"><img src="../assets/auto-lifeos-home.png" alt="The meal request interface in the Auto-LifeOS demo" decoding="async"></div>
-        <div class="project-card-body">
-          <p class="project-meta"><span class="project-status">Working demo</span><span>Agent workflow</span></p>
-          <h3>Auto-LifeOS</h3>
-          <p class="project-summary">Turns a meal request into a validated plan. Checks stock, allergens and quantities, then records inventory changes after user confirmation.</p>
-          <ul class="project-tags"><li>LangGraph</li><li>Rule validation</li><li>SQLite transactions</li></ul>
-          <div class="project-actions">
-            <a class="project-link" href="auto-lifeos.html" aria-label="Read project · Auto-LifeOS">Read project <span aria-hidden="true">→</span></a>
-            <a class="source-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo" aria-label="Source · Auto-LifeOS">Source <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="project-card project-card--retail" id="analytics">
-        <div class="project-visual"><img src="../assets/nus/retail-campaign-lift.png" alt="Holdout response capture and observed response by score decile" decoding="async"></div>
-        <div class="project-card-body">
-          <p class="project-meta"><span class="project-status">Reproducible analysis</span><span>Supervised learning and forecasting</span></p>
-          <h3>Retail Decision Analytics</h3>
-          <p class="project-summary">Builds campaign ranking, basket analysis and demand forecasting from 2.59 million transactions. In a household-grouped holdout, the top decile had 3.79× the overall observed response rate.</p>
-          <ul class="project-tags"><li>Grouped holdout</li><li>ROC-AUC 0.826</li></ul>
-          <div class="project-actions">
-            <a class="project-link" href="../retail-analytics.html" aria-label="Case with English summary · Retail Decision Analytics">Case with English summary <span aria-hidden="true">→</span></a>
-            <a class="source-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics" aria-label="Source · Retail Decision Analytics">Source <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
+      <div class="intro-copy">
+        <h1 id="title">Project Portfolio</h1>
+        <p>AI workflows, data systems and applied modeling. Each project documents how it works, how it was tested, and where its results apply.</p>
+        <a class="intro-button" href="#projects">Browse all projects <span aria-hidden="true">↓</span></a>
       </div>
+      <aside class="intro-feature" aria-labelledby="feature-title">
+        <p>Auto-LifeOS · Example transaction</p>
+        <h2 id="feature-title">From input to inventory write</h2>
+        <ol class="feature-steps"><li><span>Starting stock</span><b>1,500 g</b></li><li><span>First approval</span><b>1,500 g</b></li><li><span>Quantity confirmed</span><b>1,320 g</b></li></ol>
+        <a href="auto-lifeos.html#workflow-replay">View transaction replay <span aria-hidden="true">→</span></a>
+      </aside>
     </section>
-    <section class="portfolio-section" aria-labelledby="more-title">
-      <h2 id="more-title">Other projects</h2>
-      <div class="project-grid">
-      <article class="project-card project-card--radar">
-        <div class="project-visual"><img src="../assets/job-radar-home.png" alt="The filtering interface in the job radar demo" loading="lazy" decoding="async"></div>
-        <div class="project-card-body">
-          <p class="project-meta"><span class="project-status">Working demo</span><span>Data pipeline</span></p>
+    <section class="portfolio-section" id="projects" aria-labelledby="project-title">
+      <div class="portfolio-section-heading">
+        <h2 id="project-title">Project index</h2>
+        <div class="project-filter" role="group" aria-label="Filter projects" hidden>
+          <button type="button" data-filter="all" aria-controls="project-grid" aria-pressed="true">All</button>
+          <button type="button" data-filter="agents" aria-controls="project-grid" aria-pressed="false">Agent workflows</button>
+          <button type="button" data-filter="engineering" aria-controls="project-grid" aria-pressed="false">Data engineering</button>
+          <button type="button" data-filter="analysis" aria-controls="project-grid" aria-pressed="false">Analysis and modeling</button>
+        </div>
+      </div>
+      <p class="visually-hidden" id="project-count" role="status" data-template="Showing {count} projects"></p>
+      <div class="project-grid" id="project-grid">
+      <article class="project-card project-card--auto" data-project-kind="agents" id="work">
+        <div class="project-visual"><img src="../assets/screenshots/auto-02-result.jpg" alt="A meal plan and ingredient amounts generated by Auto-LifeOS" decoding="async"></div>
+        <div class="project-body">
+          <p class="project-stage">Working demo</p>
+          <h3>Auto-LifeOS</h3>
+          <p class="project-description">Turns natural-language meal requests into confirmable, reversible inventory operations.</p>
+          <p class="project-evidence">LangGraph · Idempotent writes and atomic rollback</p>
+          <div class="project-actions"><a class="case-link" href="auto-lifeos.html" aria-label="Project details · Auto-LifeOS">Project details <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo" aria-label="Source code · Auto-LifeOS">Source code <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="project-card project-card--retail" data-project-kind="analysis" id="analytics">
+        <div class="project-visual"><img src="../assets/nus/retail-campaign-lift.png" alt="Observed campaign response rate by score decile" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <p class="project-stage">Reproducible analysis</p>
+          <h3>Retail Decision Analytics</h3>
+          <p class="project-description">Combines campaign ranking, basket analysis and demand forecasts to examine retail decisions.</p>
+          <p class="project-evidence">Household-grouped holdout · ROC-AUC 0.826</p>
+          <div class="project-actions"><a class="case-link" href="../retail-analytics.html#english-summary" aria-label="Case with English summary · Retail Decision Analytics">Case with English summary <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics" aria-label="Source code · Retail Decision Analytics">Source code <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="project-card project-card--radar" data-project-kind="engineering">
+        <div class="project-visual"><img src="../assets/screenshots/radar-02-filter.jpg" alt="Field filters and sample results in the hiring radar" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <p class="project-stage">Working demo</p>
           <h3>Campus Hiring Radar</h3>
-          <p class="project-summary">Normalizes postings from multiple sources into a traceable dataset, with rule-based deduplication, original links and verification flags.</p>
-          <ul class="project-tags"><li>Normalization</li><li>Deduplication and change detection</li></ul>
-          <div class="project-actions">
-            <a class="project-link" href="job-radar.html" aria-label="Read project · Campus Hiring Radar">Read project <span aria-hidden="true">→</span></a>
-            <a class="source-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo" aria-label="Source · Campus Hiring Radar">Source <span aria-hidden="true">↗</span></a>
-          </div>
+          <p class="project-description">Builds filterable job records with provenance and explicit review flags.</p>
+          <p class="project-evidence">Sample admission · Cross-source conflict review</p>
+          <div class="project-actions"><a class="case-link" href="job-radar.html" aria-label="Project details · Campus Hiring Radar">Project details <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo" aria-label="Source code · Campus Hiring Radar">Source code <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
-      <article class="project-card project-card--energy">
-        <div class="project-visual"><img src="../assets/nus/energy-forecast.png" alt="Forecasts and observed peak electricity demand in the holdout period" loading="lazy" decoding="async"></div>
-        <div class="project-card-body">
-          <p class="project-meta"><span class="project-status">Reproducible analysis</span><span>Time series</span></p>
+      <article class="project-card project-card--energy" data-project-kind="analysis">
+        <div class="project-visual"><img src="../assets/nus/energy-forecast.png" alt="Observed and predicted monthly peak demand in the holdout" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <p class="project-stage">Reproducible analysis</p>
           <h3>Singapore Peak Electricity Demand</h3>
-          <p class="project-summary">Builds a monthly peak series from 34 worksheets and compares Holt–Winters against a seasonal baseline on a 24-month holdout.</p>
-          <ul class="project-tags"><li>Chronological holdout</li><li>MAE 107.8 MW</li></ul>
-          <div class="project-actions">
-            <a class="project-link" href="../energy-forecasting.html" aria-label="Case with English summary · Singapore Peak Electricity Demand">Case with English summary <span aria-hidden="true">→</span></a>
-            <a class="source-link" href="https://github.com/lincoln3079938241-coder/singapore-energy-forecasting" aria-label="Source · Singapore Peak Electricity Demand">Source <span aria-hidden="true">↗</span></a>
-          </div>
+          <p class="project-description">Builds a monthly series from separate worksheets and compares Holt–Winters against a seasonal baseline.</p>
+          <p class="project-evidence">24-month holdout · MAE 107.8 MW</p>
+          <div class="project-actions"><a class="case-link" href="../energy-forecasting.html#english-summary" aria-label="Case with English summary · Singapore Peak Electricity Demand">Case with English summary <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/singapore-energy-forecasting" aria-label="Source code · Singapore Peak Electricity Demand">Source code <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
-      <article class="project-card project-card--retention">
-        <div class="project-visual"><img src="../assets/nus/netflix-topics.png" alt="Share of public reviews across seven exploratory topics" loading="lazy" decoding="async"></div>
-        <div class="project-card-body">
-          <p class="project-meta"><span class="project-status">Reproducible analysis</span><span>Model ablation and topic analysis</span></p>
+      <article class="project-card project-card--retention" data-project-kind="analysis">
+        <div class="project-visual"><img src="../assets/nus/netflix-topics.png" alt="Shares of seven public-review topics" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <p class="project-stage">Reproducible analysis</p>
           <h3>Streaming Retention Model Audit</h3>
-          <p class="project-summary">Audits a churn model on synthetic data and analyzes public reviews in a separate track. Holdout AUC dropped from 0.998 to 0.649 after removing two dominant behavioral features.</p>
-          <ul class="project-tags"><li>Feature ablation</li><li>LDA / NMF</li></ul>
-          <div class="project-actions">
-            <a class="project-link" href="../streaming-retention.html" aria-label="Case with English summary · Streaming Retention Model Audit">Case with English summary <span aria-hidden="true">→</span></a>
-            <a class="source-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics" aria-label="Source · Streaming Retention Model Audit">Source <span aria-hidden="true">↗</span></a>
-          </div>
+          <p class="project-description">Audits synthetic churn with feature ablation and analyzes public review topics separately.</p>
+          <p class="project-evidence">Holdout AUC 0.998 → 0.649 after removing dominant features</p>
+          <div class="project-actions"><a class="case-link" href="../streaming-retention.html#english-summary" aria-label="Case with English summary · Streaming Retention Model Audit">Case with English summary <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics" aria-label="Source code · Streaming Retention Model Audit">Source code <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
-      <article class="project-card project-card--drive">
-        <div class="project-visual"><div class="concept-flow" aria-label="DriveMate architecture"><span>Orchestrator</span><div><span>Route</span><span>Vehicle</span><span>Charging</span></div></div></div>
-        <div class="project-card-body">
-          <p class="project-meta"><span class="project-status">Concept proposal</span><span>Multi-agent system design</span></p>
+      <article class="project-card project-card--drive" data-project-kind="agents">
+        <div class="project-visual"><div class="mini-diagram" aria-hidden="true"><span>Tool evidence</span><i>→</i><strong>Decision state</strong><div><b>Confirm</b><b>Review</b><b>Block</b></div></div></div>
+        <div class="project-body">
+          <p class="project-stage">Interactive prototype</p>
           <h3>DriveMate</h3>
-          <p class="project-summary">Breaks route planning, vehicle status, charging and reminders into coordinated tasks. Defines data sources, decision order, confirmations and evaluation criteria.</p>
-          <ul class="project-tags"><li>Tool orchestration</li><li>Human confirmation</li></ul>
-          <div class="project-actions">
-            <a class="project-link" href="../assets/DriveMate-Concept-EN.pdf" aria-label="Read concept PDF · DriveMate">Read concept PDF <span aria-hidden="true">→</span></a>
-          </div>
+          <p class="project-description">Uses synthetic tool responses to exercise alert, timeout and confirmation paths.</p>
+          <p class="project-evidence">5 interactive scenarios · 6 automated tests</p>
+          <div class="project-actions"><a class="case-link" href="drivemate.html" aria-label="Project details · DriveMate">Project details <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
       </div>

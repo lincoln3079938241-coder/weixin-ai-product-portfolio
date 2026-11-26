@@ -1,11 +1,10 @@
 from __future__ import annotations
 
+from argparse import ArgumentParser
 from html.parser import HTMLParser
 from pathlib import Path
 import re
-from urllib.parse import urlparse
-
-from pypdf import PdfReader
+from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,38 +28,42 @@ class ReferenceParser(HTMLParser):
             self.references.append(reference)
 
 
-def check_html(relative_path: str, expected_lang: str) -> None:
-    path = ROOT / relative_path
+def parse_html(path: Path) -> tuple[ReferenceParser, str]:
     parser = ReferenceParser()
     source = path.read_text(encoding="utf-8")
     parser.feed(source)
-    missing = [
-        reference
-        for reference in parser.references
-        if not urlparse(reference).scheme
-        and not reference.startswith("#")
-        and not (path.parent / reference).exists()
-    ]
-    missing_fragments = [
-        reference
-        for reference in parser.references
-        if reference.startswith("#") and reference[1:] not in parser.ids
-    ]
-    print(
-        f"{relative_path}: lang={parser.lang}, references={len(parser.references)}, "
-        f"missing={missing}, missing_fragments={missing_fragments}"
-    )
-    if not path.exists() or parser.lang != expected_lang or missing or missing_fragments:
-        raise AssertionError(f"HTML validation failed: {relative_path}")
+    return parser, source
 
-    if expected_lang == "en":
+
+def check_html(relative_path: str, expected_lang: str) -> None:
+    path = ROOT / relative_path
+    parser, source = parse_html(path)
+    missing = []
+    for reference in parser.references:
+        url = urlsplit(reference)
+        if url.scheme or url.netloc:
+            continue
+        target = (path.parent / unquote(url.path)).resolve() if url.path else path
+        if target.is_dir():
+            target /= "index.html"
+        if not target.is_file():
+            missing.append(reference)
+        elif url.fragment and target.suffix == ".html":
+            target_parser = parser if target == path else parse_html(target)[0]
+            if unquote(url.fragment) not in target_parser.ids:
+                missing.append(reference)
+    print(f"{relative_path}: lang={parser.lang}, references={len(parser.references)}, missing={missing}")
+    if parser.lang != expected_lang or missing:
+        raise AssertionError(f"HTML validation failed: {relative_path}")
+    if relative_path in {"en/index.html", "en/drivemate.html"}:
         untranslated = re.findall(r"[\u3400-\u9fff]+", source.replace("中文", ""))
-        print(f"{relative_path}: untranslated_cjk={untranslated}")
         if untranslated:
             raise AssertionError(f"Untranslated Chinese remains in {relative_path}: {untranslated}")
 
 
 def check_pdf(relative_path: str, expected_pages: int, required_links: tuple[str, ...] = ()) -> None:
+    from pypdf import PdfReader
+
     reader = PdfReader(ROOT / relative_path)
     links = []
     for page in reader.pages:
@@ -102,11 +105,17 @@ def check_assets() -> None:
 
 
 if __name__ == "__main__":
+    cli = ArgumentParser(description="Check portfolio pages and their linked artifacts.")
+    cli.add_argument("--html-only", action="store_true", help="Check pages and assets without inspecting PDF contents.")
+    args = cli.parse_args()
     check_assets()
-    check_html("index.html", "zh-CN")
-    check_html("drivemate.html", "zh-CN")
-    check_html("en/index.html", "en")
-    check_html("en/drivemate.html", "en")
+    html_files = sorted((*ROOT.glob("*.html"), *ROOT.glob("en/*.html")))
+    for page in html_files:
+        relative_path = page.relative_to(ROOT).as_posix()
+        check_html(relative_path, "en" if relative_path.startswith("en/") else "zh-CN")
+    if args.html_only:
+        print("HTML validation passed.")
+        raise SystemExit(0)
     check_pdf("assets/Chen-Weixin-AI-Product-Portfolio.pdf", 7)
     check_pdf("assets/Chen-Weixin-Portfolio.pdf", 7)
     check_pdf("assets/DriveMate-Concept-Proposal.pdf", 2)

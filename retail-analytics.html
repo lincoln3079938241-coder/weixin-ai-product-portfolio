@@ -10,6 +10,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Retail Decision Analytics｜陈蔚昕</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="scripts/case-navigation.js"></script>
   <style>
     .case-code {
       padding: 1rem;
@@ -27,12 +28,8 @@
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
-    <a class="brand" href="index.html#analytics"><span class="brand-mark">WX</span><span>返回作品集</span></a>
-    <nav aria-label="案例导航">
-      <a href="#protocol">验证设计</a>
-      <a href="#targeting">触达预算</a>
-      <a href="#reproduce">复现</a>
-    </nav>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">WX</span><span>陈蔚昕</span></a>
+    <nav aria-label="项目导航"><a class="nav-cta" href="index.html#projects">项目列表</a></nav>
   </header>
 
   <main class="case-main" id="main">
@@ -43,7 +40,7 @@
         <div class="metric-row">
           <span><b>0.826</b> 留出集 ROC-AUC</span>
           <span><b>3.79×</b> 最高评分十分位响应倍率</span>
-          <span><b>9.30%</b> 八周预测 WAPE</span>
+          <span><b>8 周</b> 每次预测窗</span>
         </div>
         <a class="text-link" href="#targeting">试算触达预算 ↓</a>
       </div>
@@ -70,7 +67,7 @@
         </article>
       </div>
       <p>随机森林在这次划分中取得 ROC-AUC 0.826、平均精确率（AP）0.428、Brier 分数 0.099。逻辑回归基线分别为 0.809、0.378、0.181。两种模型在同一留出集比较并选优。下一轮可先在训练集内做家庭分组交叉验证，再用独立的未来活动评估时间外表现。</p>
-      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/main/src/pipeline.py#L224-L367">查看活动特征与分组验证代码</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/main/results/campaign_model_metrics.csv">查看完整模型指标</a></p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/src/pipeline.py#L224-L367">查看活动特征与分组验证代码</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/results/campaign_model_metrics.csv">查看完整模型指标</a></p>
     </section>
 
     <section class="case-section" id="targeting">
@@ -100,7 +97,7 @@
         </div>
         <p>整组留出记录的历史兑换率为 11.93%。最高评分十分位为 45.24%，是整体的 3.79 倍。以上可用于比较名单规模，估计新增兑换需要随机对照。</p>
       </div>
-      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/main/results/campaign_targeting_deciles.csv">查看十分位数据</a></p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/results/campaign_targeting_deciles.csv">查看十分位数据</a></p>
     </section>
 
     <section class="case-section" id="evidence">
@@ -125,10 +122,30 @@
           <p>K-means 的 k=4 方案轮廓系数为 0.171，k=2 为 0.271。四类方案保留了用途不同的客群画像，跨随机种子最小调整兰德指数为 0.962。品类指数 1.26–1.47 支持制定陈列或组合测试假设。</p>
         </article>
         <article>
-          <h3>组合测试与预测</h3>
-          <p>肉类到包装海鲜的条件购买率为 8.43%，反向为 50.80%。按全期销售额选出 5 个品类，在最后 8 周比较季节朴素、四周均值和递归随机森林。季节朴素误差最低，整体 WAPE 为 9.30%。</p>
+          <h3>购物篮组合</h3>
+          <p>在 4,494 个购物篮中，肉类与包装海鲜的共购提升度为 2.62。肉类到包装海鲜的条件购买率为 8.43%，反向为 50.80%。这种方向差异可用于选定陈列实验的触发商品。</p>
         </article>
       </div>
+    </section>
+
+    <section class="case-section" id="forecast">
+      <h2>需求预测的滚动回测</h2>
+      <div class="case-grid">
+        <article>
+          <h3>先锁定历史，再选品类</h3>
+          <p>每个预测起点只累积截至该周的正向销售额，选择最多五个品类。每轮预测随后的八周，最多使用五个互不重叠的测试窗口。</p>
+        </article>
+        <article>
+          <h3>让季节基线参与比较</h3>
+          <p>比较上一年同期、当前起点前四周的固定均值，以及递归随机森林。随机森林后续步只使用已经预测的值。</p>
+        </article>
+        <article>
+          <h3>逐窗导出证据</h3>
+          <p>每轮保存入选品类、八周预测和各模型 WAPE，再汇总有效窗口的中位数与范围。实际销售额合计为零时，WAPE 记为缺失。</p>
+        </article>
+      </div>
+      <p>合成回归用例加入未来才出现的畅销品和销量尖峰，验证固定起点的品类选择与预测保持一致。此前 9.30% WAPE 来自全期选品的单次回测。新评估结果需要用原始零售数据重跑。</p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/src/weekly_forecast.py">滚动回测实现</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/tests/test_rolling_forecast.py">回归用例</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/results/forecast_model_summary.csv">旧版单窗指标</a></p>
     </section>
 
     <section class="case-section" id="reproduce">
@@ -136,18 +153,19 @@
       <p>仓库发布代码、聚合指标和图表。按数据提供方条款获得 dunnhumby The Complete Journey 数据后，在项目根目录安装依赖、执行脚本，即可在 <code>rerun/results/</code> 核对聚合 JSON 与 CSV，在 <code>rerun/figures/</code> 查看图表。</p>
       <pre class="case-code"><code>python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
 .venv\Scripts\python.exe src/pipeline.py --data-dir "DUNNHUMBY_CSV" --output-dir rerun</code></pre>
       <p>在 macOS 或 Linux 上，把虚拟环境解释器路径换成 <code>.venv/bin/python</code>。</p>
-      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/main/DATA_NOTE.md">查看数据来源</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/main/results/headline_metrics.json">查看公开指标快照</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/main/results/forecast_model_summary.csv">查看预测对比</a></p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/DATA_NOTE.md">查看数据来源</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/results/headline_metrics.json">查看公开指标快照</a></p>
     </section>
 
     <section class="case-section" id="boundary">
       <h2>结论的适用范围</h2>
       <div class="case-callout">
         <p>响应模型依据历史兑换排序。要估算真实促销增量，下一步应随机分配触达与对照组，并纳入触达成本和利润。价值层级与品类份额用于决定优先验证哪些假设。</p>
-        <p>预测比较只覆盖一次八周窗口，品类名单由完整样本的销售额确定。要评估日常补货效果，可在每个滚动训练窗内重新选择品类并验证未来周期。</p>
+        <p>预测范围覆盖每个起点历史销量最高的品类。尾部品类、缺货和补货成本需要另设验证指标。</p>
       </div>
-      <p lang="en"><b>English summary.</b> The project combines 2.60 million retail transaction lines with campaign exposures. On a household-grouped holdout, the random forest achieved 0.826 ROC-AUC and 3.79× observed top-decile response over the overall response rate. The budget explorer uses historical coupon redemptions. The seasonal naive forecast led on one eight-week holdout at 9.30% WAPE.</p>
+      <p lang="en" id="english-summary"><b>English summary.</b> On a household-grouped holdout, the random forest achieved 0.826 ROC-AUC and 3.79× observed top-decile response. The budget explorer uses historical coupon redemptions. The revised eight-week rolling forecast selects categories from history at each origin. A synthetic regression verifies that future spikes cannot alter an earlier selection or prediction.</p>
     </section>
   </main>
 
