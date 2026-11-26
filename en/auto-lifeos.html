@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An Auto-LifeOS engineering case about LangGraph orchestration, deterministic validation, two confirmations, and reversible SQLite inventory transactions.">
+  <meta property="og:title" content="Auto-LifeOS | Reversible inventory agent">
+  <meta property="og:description" content="An Auto-LifeOS engineering case about LangGraph orchestration, deterministic validation, two confirmations, and reversible SQLite inventory transactions.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/assets/screenshots/auto-02-result.jpg">
+  <link rel="canonical" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/en/auto-lifeos.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/auto-lifeos.html">
+  <link rel="alternate" hreflang="en" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/en/auto-lifeos.html">
+  <title>Auto-LifeOS | Reversible inventory agent</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html#projects"><span class="brand-mark" aria-hidden="true">WX</span><span>All projects</span></a>
+    <nav aria-label="Case navigation">
+      <a href="#architecture">Architecture</a>
+      <a href="#verification">Verification</a>
+      <a class="language-switch nav-cta" href="../auto-lifeos.html" lang="zh-CN" hreflang="zh-CN" aria-label="阅读中文案例">中文</a>
+    </nav>
+  </header>
+
+  <main id="main" class="case-main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <p class="eyebrow">Agent workflow · Functional demo</p>
+        <h1 id="case-title">Auto-LifeOS<span>From a meal request to a reversible inventory transaction</span></h1>
+        <p class="lead">Auto-LifeOS uses meal preferences, time constraints, and current stock to propose a feasible recipe. It asks for separate approval of the recipe and actual quantities, then updates the pantry and offers undo.</p>
+        <div class="metric-row">
+          <span><b>28</b> structured recipes</span>
+          <span><b>20</b> initial pantry items</span>
+          <span><b>2</b> explicit confirmations</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="#walkthrough">Follow the walkthrough</a>
+          <a class="button secondary" href="https://auto-lifeos-demo.streamlit.app/">Open online demo ↗</a>
+        </div>
+        <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo">View source ↗</a>
+        <p class="evidence-note">The public demo uses a deterministic Mock Provider, sample inventory, and synthetic knowledge entries. Local runs require no API keys.</p>
+      </div>
+      <figure>
+        <a href="../assets/screenshots/auto-01-home.jpg"><img src="../assets/screenshots/auto-01-home.jpg" alt="Auto-LifeOS task input page with four workflow steps and sample requests"></a>
+        <figcaption>Open the full-size task input screenshot</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" id="walkthrough" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title">Follow one request through the workflow</h2>
+      <p>The example asks for a high-protein, low-fat dinner within 30 minutes. These screenshots show the recipe, quantity confirmation, and the resulting inventory transaction. Select each image to view it full size.</p>
+      <div class="case-grid">
+        <article>
+          <h3>Review the recipe</h3>
+          <p>Inspect the ingredient amounts and reasoning. The first confirmation accepts the recipe.</p>
+          <a href="../assets/screenshots/auto-02-result.jpg"><img src="../assets/screenshots/auto-02-result.jpg" alt="Result page showing a chicken and broccoli meal, ingredients, and the recommendation rationale" loading="lazy"></a>
+        </article>
+        <article>
+          <h3>Confirm actual use</h3>
+          <p>Adjust the amounts used and preview the resulting pantry quantities.</p>
+          <a href="../assets/screenshots/auto-03-confirm.jpg"><img src="../assets/screenshots/auto-03-confirm.jpg" alt="Quantity form showing planned quantities, actual quantities, and projected remaining stock" loading="lazy"></a>
+        </article>
+        <article>
+          <h3>Inspect the update or undo it</h3>
+          <p>The second confirmation commits the deduction. The result shows the quantity changes per ingredient.</p>
+          <a href="../assets/screenshots/auto-04-update.jpg"><img src="../assets/screenshots/auto-04-update.jpg" alt="Transaction result showing before-and-after inventory quantities and an undo button" loading="lazy"></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="architecture" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">How the workflow gates inventory writes</h2>
+      <p>LangGraph coordinates state transitions. Pantry queries return an inventory summary. The meal branch returns control to the interface for confirmation, with bounded retries and a fallback when validation fails.</p>
+      <div class="flow" aria-label="Inventory deduction flow">
+        <span>Route request</span><i aria-hidden="true">→</i><span>Read profile and pantry</span><i aria-hidden="true">→</i><span>Retrieve and generate</span><i aria-hidden="true">→</i><span>Validate plan</span><i aria-hidden="true">→</i><span>Accept recipe</span><i aria-hidden="true">→</i><span>Confirm quantities</span><i aria-hidden="true">→</i><span>Deduct and audit</span>
+      </div>
+      <div class="case-grid">
+        <article>
+          <h3>Explicit state</h3>
+          <p><code>AgentState</code> holds retrieved evidence, the structured plan, both confirmation flags, actual quantities, and the transaction ID. A read-only pantry query bypasses recipe generation.</p>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/agent/graph.py">Read the LangGraph definition ↗</a>
+        </article>
+        <article>
+          <h3>Two confirmation gates</h3>
+          <p>The first approval accepts the recipe. The second approves the quantities entered in the interface. The execution node checks both flags again before handing off to the database.</p>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/agent/nodes/execution.py">Read the execution node ↗</a>
+        </article>
+        <article>
+          <h3>Session isolation</h3>
+          <p>Each Streamlit session gets a temporary SQLite file. New sessions start from the same sample pantry, and any pantry edits stay within the current session.</p>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/session_store.py">Read the session workspace ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="decisions-title">
+      <h2 id="decisions-title">Retrieval, planning, and execution</h2>
+      <div class="case-grid">
+        <article>
+          <h3>Character n-gram evidence</h3>
+          <p>The retriever indexes titles, text, and tags with 1–2 character n-gram TF-IDF. It returns up to three entries with positive cosine similarity. The Mock Provider records their IDs in the plan and selects recipes separately using stock, time, and preferences.</p>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/rag/retriever.py">Read the retriever ↗</a>
+        </article>
+        <article>
+          <h3>Filter candidates, then score</h3>
+          <p>Time limits and required ingredients gate eligibility. Meal type, soon-to-expire stock, and preferences affect ranking. Substitutions come from the recipe catalog, and nutrition estimates are recomputed using the selected ingredients.</p>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/services/recipes.py">Read recipe ranking ↗</a>
+        </article>
+        <article>
+          <h3>Validate with a typed plan</h3>
+          <p>The Pydantic <code>MealPlan</code> holds canonical ingredient IDs, amounts, units, and cooking steps. Deterministic validation then checks expiry, allergies and dietary exclusions, quantity, unit compatibility, and plausible nutrition estimates.</p>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/agent/nodes/guardrails.py">Read the plan validator ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="transactions" aria-labelledby="transaction-title">
+      <h2 id="transaction-title">Handle stale previews and partial failures</h2>
+      <p>Pantry quantities can change between preview and confirmation. At submission, the transaction reloads active inventory rows and checks units, expiry, and availability. The deductions and transaction lines commit together. If one item cannot be deducted, the transaction rolls back.</p>
+      <p class="case-callout">Each transaction line records the amount deducted, the previous and new quantity, and the unit. Undo adds back the amount recorded for that transaction and marks it reversed, preventing a second undo of the same record.</p>
+      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/database/transactions.py">Read deduction and undo ↗</a>
+      <h3>Inventory transaction regression tests</h3>
+      <p>The revision converts duplicate ingredient amounts to the current pantry unit, then sums them before writing. A request for 800 g plus 0.8 kg against 1,500 g is rejected in full. Undo converts the historical deduction back to the current unit, so adding 180 g to 1.32 kg restores 1.50 kg. All 67 tests passed locally, including six new regression cases.</p>
+      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/tests/test_inventory_transactions.py">Read the inventory transaction tests ↗</a>
+    </section>
+
+    <section class="case-section" id="verification" aria-labelledby="verification-title">
+      <h2 id="verification-title">Reproduce the failure paths</h2>
+      <p>Install the project dependencies with Python 3.11 and run its pytest suite. It covers rule enforcement, two-stage confirmation, atomic deductions, undo, and session isolation. The static walkthrough remains available when the hosted demo is asleep.</p>
+      <div class="case-grid">
+        <article>
+          <h3>Stock runs low after preview</h3>
+          <p>The transaction rereads availability at submission and rejects the deduction without changing the pantry or recording a deduction.</p>
+        </article>
+        <article>
+          <h3>Only the first step is approved</h3>
+          <p>The confirmation regression test starts with 1,500 g of chicken breast. Approving the recipe leaves 1,500 g in stock. Approving the quantities brings it to 1,320 g.</p>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/tests/test_confirmation_guards.py">Read the confirmation tests ↗</a>
+        </article>
+        <article>
+          <h3>A new session opens the demo</h3>
+          <p>The new session starts with its own initial pantry. A deduction in the first session changes only that session.</p>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/main/tests/test_session_isolation.py">Read the session isolation tests ↗</a>
+        </article>
+      </div>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo#测试">Installation and test commands ↗</a></p>
+      <p class="evidence-note">The checks cover the public workflow, validation rules, and persistence. Nutrition values are sample estimates. The deterministic Mock Provider leaves live model quality outside the scope of this demo.</p>
+    </section>
+  </main>
+
+  <footer class="case-footer">
+    <a href="index.html#projects">Back to all projects ↗</a>
+    <a href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo">GitHub ↗</a>
+  </footer>
+</body>
+</html>
