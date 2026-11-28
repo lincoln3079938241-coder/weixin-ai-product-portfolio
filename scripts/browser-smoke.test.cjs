@@ -9,7 +9,7 @@ const {setTimeout: sleep} = require("node:timers/promises");
 const {pathToFileURL} = require("node:url");
 
 async function poll(check, message) {
-  const deadline = Date.now() + 5000;
+  const deadline = Date.now() + 12000;
   do {
     if (await check()) return;
     await sleep(60);
@@ -17,7 +17,7 @@ async function poll(check, message) {
   assert.fail(message);
 }
 
-test("pages and interactive evidence work in the assembled site", {timeout: 30000}, async (t) => {
+test("pages and interactive evidence work in the assembled site", {timeout: 50000}, async (t) => {
   const site = path.resolve(process.env.PORTFOLIO_SITE_DIR || path.join(__dirname, ".."));
   const temp = path.resolve(tmpdir());
   const profile = await fs.mkdtemp(path.join(temp, "portfolio-smoke-"));
@@ -30,8 +30,10 @@ test("pages and interactive evidence work in the assembled site", {timeout: 3000
     "--headless=new", "--disable-gpu", "--no-first-run", "--remote-debugging-port=0",
     "--remote-debugging-address=127.0.0.1", "--user-data-dir=" + profile, "about:blank",
   ];
-  if (process.platform === "linux") args.unshift("--no-sandbox");
-  const chrome = spawn(browser, args, {stdio: "ignore", windowsHide: true});
+  if (process.platform === "linux") args.unshift("--no-sandbox", "--disable-dev-shm-usage");
+  const chrome = spawn(browser, args, {stdio: ["ignore", "ignore", "pipe"], windowsHide: true});
+  let browserErrors = "";
+  chrome.stderr.on("data", (chunk) => { browserErrors = (browserErrors + chunk).slice(-3500); });
   let socket;
   t.after(async () => {
     socket?.close();
@@ -47,13 +49,19 @@ test("pages and interactive evidence work in the assembled site", {timeout: 3000
 
   let port;
   await poll(async () => {
+    if (chrome.exitCode !== null || chrome.signalCode) {
+      assert.fail("Chrome stopped before opening its debugging port. " + browserErrors);
+    }
     try {
       [port] = (await fs.readFile(path.join(profile, "DevToolsActivePort"), "utf8")).split(/\r?\n/);
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
     }
     return port;
-  }, "Chrome did not open its local debugging port.");
+  }, "Chrome did not open its local debugging port.").catch((error) => {
+    error.message += " " + browserErrors;
+    throw error;
+  });
   const reply = await fetch("http://127.0.0.1:" + port + "/json/list");
   const page = (await reply.json()).find((target) => target.type === "page");
   assert.ok(page, "Chrome started without a page.");
