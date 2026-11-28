@@ -38,6 +38,7 @@ def build_snapshot(checkout: Path) -> dict:
         groups.append({
             "id": int(group_id),
             "recordIds": rows["record_id"].tolist(),
+            "rule": rows["match_rule"].iloc[0],
             "conflicts": [field_by_label[label] for label in labels.split("、") if label],
         })
     return {

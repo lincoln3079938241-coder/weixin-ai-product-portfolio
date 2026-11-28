@@ -81,13 +81,13 @@
       <h2 id="engineering-title">实现取舍</h2>
       <div class="case-grid">
         <article><h3>先校验公开样例标记</h3><p>只有同时具备 <code>is_sample=true</code> 与 <code>verification_status=sample_only</code> 的记录进入表格、筛选与下载。缺少任一标记列时返回空表。</p></article>
-        <article><h3>分别处理去重和复核</h3><p>去重键包含来源 ID 与链接，同一键保留首条。跨来源复核按规范化后的企业、岗位、城市、阶段和毕业年份分组，要求组内至少有两个来源域名。</p></article>
+        <article><h3>分别处理去重和复核</h3><p>去重键包含来源 ID 与链接，同一键保留首条。跨来源复核要求企业、城市、阶段和毕业年份一致，并且至少涉及两个来源域名。指定岗位名称允许「岗」「岗位」后缀的差异，资历、实习和部门等限定词完整保留。</p></article>
         <article><h3>保留来源和字段冲突</h3><p>候选组逐条展示原始样例 ID 与来源链接，标出截止日、状态等字段中不同的非空值。缺失值继续标记为待核验。</p></article>
       </div>
     </section>
     <section class="case-section" aria-labelledby="review-title">
       <h2 id="review-title">一次复核保留两条来源</h2>
-      <p>公开 CSV 有 10 条脱敏样例。两条来自不同入口的记录描述同一家示例企业在上海的同一类岗位。规则将它们标为一组待复核候选。</p>
+      <p>公开 CSV 有 10 条脱敏样例。「数据分析岗」和「数据分析」描述同一家示例企业在上海的同一岗位。标题变体规则将两条不同来源的记录列为同一组待复核候选。</p>
       <div class="case-grid">
         <article>
           <h3>SAMPLE-001</h3>
@@ -102,6 +102,20 @@
           <p>保留两条记录，标出截止日期和样例状态两项冲突。入口链接仅用于回查来源，这两条记录都是构造的样例。</p>
         </article>
       </div>
+    </section>
+    <section class="case-section" id="title-variant-evaluation" aria-labelledby="title-variant-evaluation-title">
+      <h2 id="title-variant-evaluation-title">用标注样例比较标题规则</h2>
+      <p>19 对人工标注的合成输入覆盖同一岗位的后缀变化，以及职位相似但资历、部门、城市或招聘阶段不同的情况。</p>
+      <div class="case-grid">
+        <article><h3>完全一致规则</h3><p>检出 2/8 对正例，召回率 25%。检出的 2 对候选都是正例。</p></article>
+        <article><h3>加入指定标题变体</h3><p>检出 6/8 对正例，召回率 75%。检出的 6 对候选都是正例，两种规则在 11 对负例上的误报数均为 0。</p></article>
+        <article><h3>仍需复核的边界</h3><p>清单外岗位和未经核实的同义标题共两对正例，规则未检出。这些数字描述合成样例上的规则行为。</p></article>
+      </div>
+      <pre><code>python -m scripts.benchmark_title_matching</code></pre>
+      <ul>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/data/title_matching_fixture.json">人工标注的合成数据</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/scripts/benchmark_title_matching.py">对照评估脚本</a></li>
+      </ul>
     </section>
     <section class="case-section" aria-labelledby="example-title">
       <h2 id="example-title">走一遍筛选流程</h2>
@@ -120,10 +134,10 @@ python -m streamlit run streamlit_app.py
 python -m pytest -q</code></pre>
       <p>可浏览脱敏 CSV、公开模式的数据加载逻辑，以及后端用于变更追踪的代码。公开模式展示样例，未来若接入实际来源，需要逐个验证解析与核验规则。</p>
       <ul>
-        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/1f26853b045c8ce51a2fdb98950b882ff392c1fe/data/sample_jobs.csv">样例 CSV</a></li>
-        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/1f26853b045c8ce51a2fdb98950b882ff392c1fe/public_demo/data.py">样例准入、去重与候选分组</a></li>
-        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/1f26853b045c8ce51a2fdb98950b882ff392c1fe/tests/test_public_demo.py">准入与候选复核测试</a></li>
-        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/1f26853b045c8ce51a2fdb98950b882ff392c1fe/backend/services/dedupe.py">后端去重与变更检测</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/data/sample_jobs.csv">样例 CSV</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/public_demo/data.py">样例准入、去重与候选分组</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/tests/test_public_demo.py">准入与候选复核测试</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/backend/services/dedupe.py">后端去重与变更检测</a></li>
       </ul>
       <p>网页试玩数据由岗位雷达的样例加载和候选分组直接生成。在作品集仓库中运行以下命令可以核对发布版本。</p>
       <pre><code>python scripts/export-radar-sample.py ../shanghai-2027-job-radar-demo --check</code></pre>

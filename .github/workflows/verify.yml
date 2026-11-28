@@ -38,6 +38,8 @@ jobs:
           cp -R -- assets en "$site/"
           cp -- scripts/*.js "$site/scripts/"
       - name: Check published links and interactive behavior
+        env:
+          PORTFOLIO_SITE_DIR: ${{ runner.temp }}/portfolio
         run: |
           python scripts/check_static.py --site-dir "$RUNNER_TEMP/portfolio" --html-only
           node --test scripts/*.test.cjs

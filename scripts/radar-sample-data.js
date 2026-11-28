@@ -123,7 +123,7 @@ globalThis.RadarSample = {
       "company_name": "示例企业A",
       "city": "上海",
       "district": "浦东新区",
-      "job_title": "数据分析岗（脱敏示例）",
+      "job_title": "数据分析（脱敏示例）",
       "job_direction": "数据分析",
       "major_restriction": "不限",
       "status": "待开放",
@@ -139,6 +139,7 @@ globalThis.RadarSample = {
         "SAMPLE-001",
         "SAMPLE-010"
       ],
+      "rule": "title_variant",
       "conflicts": [
         "deadline",
         "status"

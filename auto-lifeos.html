@@ -74,7 +74,7 @@
         </div>
       </div>
       <noscript><p>重复提交后库存保持在 1,320 g，扣减记录仍为一条。模拟写入失败时，库存回滚到 1,500 g。</p></noscript>
-      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_confirmed_execution.py">查看重复提交与原子性测试 ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/docs/workflow-evaluation.json">查看测试生成的原始轨迹 ↗</a></p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_confirmed_execution.py">查看重复提交与原子性测试 ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/docs/workflow-evaluation.json">查看测试生成的原始轨迹 ↗</a></p>
     </section>
     <section class="case-section" id="walkthrough" aria-labelledby="walkthrough-title">
       <h2 id="walkthrough-title">一条请求如何变成库存变更</h2>
@@ -108,17 +108,17 @@
         <article>
           <h3>路由状态</h3>
           <p><code>AgentState</code> 保存检索证据、结构化计划、确认标志、实际用量和事务 ID。库存查询不进入菜谱生成分支。</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/agent/graph.py">浏览 LangGraph 定义 ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/agent/graph.py">浏览 LangGraph 定义 ↗</a>
         </article>
         <article>
           <h3>两道确认</h3>
           <p>第一次确认只接受菜谱。第二次确认绑定界面上填写的实际用量。执行节点在写入前再次检查两道确认。</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/agent/nodes/execution.py">浏览执行节点 ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/agent/nodes/execution.py">浏览执行节点 ↗</a>
         </article>
         <article>
           <h3>会话隔离</h3>
           <p>每个 Streamlit 会话使用独立的临时 SQLite 文件，新会话载入相同初始数据。用户可以编辑自己会话中的样例库存。</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/session_store.py">浏览会话数据库 ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/session_store.py">浏览会话数据库 ↗</a>
         </article>
       </div>
     </section>
@@ -129,17 +129,17 @@
         <article>
           <h3>用字符 n-gram 查找证据</h3>
           <p>对知识条目的标题、正文和标签构建 1–2 字符 n-gram TF-IDF，按余弦相似度取最多 3 条正分结果。Mock 把证据 ID 写入方案，菜谱选择另由库存、时间和偏好驱动。</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/rag/retriever.py">浏览检索实现 ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/rag/retriever.py">浏览检索实现 ↗</a>
         </article>
         <article>
           <h3>先做硬筛选，再打分</h3>
           <p>先排除不满足时限和必需食材的候选，再依据用餐场景、临期食材、用户偏好等评分。替代规则限定在菜谱目录内，替换后使用实际食材重新计算营养估算。</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/services/recipes.py">浏览菜谱排序 ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/services/recipes.py">浏览菜谱排序 ↗</a>
         </article>
         <article>
           <h3>用计划合约连接规则</h3>
           <p>Pydantic <code>MealPlan</code> 把提供者的输出表示为带标准食材 ID、数量、单位和步骤的数据。规则层再检查过期、过敏和忌口、库存、单位以及营养估算范围。</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/agent/nodes/guardrails.py">浏览计划校验 ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/agent/nodes/guardrails.py">浏览计划校验 ↗</a>
         </article>
       </div>
     </section>
@@ -148,10 +148,17 @@
       <h2 id="transaction-title">事务如何处理变化和失败</h2>
       <p>界面预览和提交之间，用户可能已调整库存。提交时执行层会重新读活动库存记录并检查单位、过期状态和可用量。库存、方案、饮食记录与完成审计在同一个 SQLite 写事务中提交。重复请求返回原交易。方案变更会清除两次确认和已填用量。</p>
       <p class="case-callout">库存明细保存每项食材的扣减量、扣减前后数量和单位。撤销时按这次事务的记录加回已扣减量，并将事务标记为已撤销，避免同一个记录被连续撤销。</p>
-      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/database/transactions.py">浏览 SQLite 事务与撤销 ↗</a>
+      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/database/transactions.py">浏览 SQLite 事务与撤销 ↗</a>
       <h3>库存事务回归验证</h3>
       <p>修订版在写入前把同一食材的用量换到当前库存单位并合计。对 1,500 g 库存提交 800 g + 0.8 kg，整笔事务会被拦截。撤销则把历史扣减量换到当前单位，例如把 180 g 加回 1.32 kg 后得到 1.50 kg。下方源码可复现用量汇总、单位换算和整笔回滚。</p>
-      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_inventory_transactions.py">浏览库存事务回归测试 ↗</a>
+      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_inventory_transactions.py">浏览库存事务回归测试 ↗</a>
+    </section>
+
+    <section class="case-section" id="zero-usage" aria-labelledby="zero-usage-title">
+      <h2 id="zero-usage-title">未用食材和未执行餐次</h2>
+      <p>未填写用量时，工作流仍可按计划预填。确认后，填 0 g 表示该食材没有使用，扣减和实际营养估算只计入正用量。确认空清单或全零表示整餐未执行，流程正常结束，库存、餐单和饮食记录均不写入。</p>
+      <p class="case-callout">在样例中，鸡胸肉填 0 g 后库存仍为 1,500 g，只创建西兰花的扣减明细，实际营养估算为 68.0 kcal。</p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_confirmed_execution.py">查看零用量与重复确认回归测试 ↗</a></p>
     </section>
 
     <section class="case-section" id="nutrition-estimates" aria-labelledby="nutrition-title">
@@ -162,7 +169,7 @@
         <div><dt>实际用量的样例估算</dt><dd>216.5 kcal</dd></div>
       </dl>
       <p>回归用例覆盖 90 g 与 0.09 kg 的等价输入、缺失的营养数据、撤销后的历史记录和事务回滚。</p>
-      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_confirmed_execution.py">查看实际用量的回归测试 ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/actions/workflows/verify.yml">查看 GitHub Actions 验证 ↗</a></p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_confirmed_execution.py">查看实际用量的回归测试 ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/actions/workflows/verify.yml">查看 GitHub Actions 验证 ↗</a></p>
     </section>
 
     <section class="case-section" id="verification" aria-labelledby="verification-title">
@@ -176,12 +183,12 @@
         <article>
           <h3>只完成第一次确认</h3>
           <p>双确认回归测试中，鸡胸肉初始库存为 1,500 g。只确认方案时仍是 1,500 g，确认用量后才变为 1,320 g。</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_confirmation_guards.py">浏览双确认测试 ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_confirmation_guards.py">浏览双确认测试 ↗</a>
         </article>
         <article>
           <h3>新会话打开 Demo</h3>
           <p>新会话获得自己的基线库存，已扣减的数量只保留在原会话。</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_session_isolation.py">浏览会话隔离测试 ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_session_isolation.py">浏览会话隔离测试 ↗</a>
         </article>
       </div>
       <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo#测试">安装和测试命令 ↗</a></p>

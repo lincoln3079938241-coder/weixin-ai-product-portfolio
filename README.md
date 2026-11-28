@@ -36,3 +36,10 @@ python scripts/check_static.py --html-only
 ```
 
 将中英文详情页的轨迹链接更新到同一个提交。检查脚本会核对页面的来源链接与导入数据。
+
+## 发布流程
+
+向 `main` 提交时，GitHub Actions 先组装待发布目录，并验证其中的页面、静态资源、交互测试和 Auto-LifeOS 回放数据。验证通过后，同一条工作流才部署该目录。拉取请求会运行验证，线上版本由 `main` 上通过验证的提交更新。
+
+验证单独组装的目录时，可以运行 `python scripts/check_static.py --site-dir 目录 --html-only`。
+

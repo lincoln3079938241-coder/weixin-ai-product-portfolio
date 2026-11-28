@@ -10,7 +10,8 @@
     上海: "Shanghai", 苏州: "Suzhou", 无锡: "Wuxi",
     数据分析: "Data analysis", 商业分析: "Business analysis",
     供应链分析: "Supply chain analysis", 策略分析: "Strategy analysis", 产品运营: "Product operations",
-    "数据分析岗（脱敏示例）": "Data analyst", "经营分析岗（脱敏示例）": "Business analyst",
+    "数据分析岗（脱敏示例）": "Data analyst", "数据分析（脱敏示例）": "Data analysis",
+    "经营分析岗（脱敏示例）": "Business analyst",
     "供应链计划岗（脱敏示例）": "Supply chain planner", "策略分析岗（脱敏示例）": "Strategy analyst",
     "产品运营岗（脱敏示例）": "Product operations specialist", "数据治理岗（脱敏示例）": "Data governance specialist",
     "业务分析岗（脱敏示例）": "Operations analyst", "供应链运营岗（脱敏示例）": "Supply chain operations specialist",
@@ -22,21 +23,23 @@
   };
 
   const words = english ? {
-    fieldNames: {record_id: "Sample ID", source_name: "Source", status: "Sample status", deadline: "Deadline",
+    fieldNames: {record_id: "Sample ID", job_title: "Source title", source_name: "Source", status: "Sample status", deadline: "Deadline",
       district: "District", major_restriction: "Major requirement"},
     missing: "Unspecified",
     count: (shown, total) => shown + " of " + total + " samples",
     review: (id, count) => "Review group " + id + " · " + count + " sources",
+    matchRules: {exact_title: "Matching title", title_variant: "Supported title variant"},
     conflicts: "Disagreements",
     noConflicts: "All populated fields under review agree.",
     noResults: "No samples match these filters.",
     noReviews: "The current results have no cross-source candidates.",
   } : {
-    fieldNames: {record_id: "样例 ID", source_name: "来源", status: "样例状态", deadline: "截止日期",
+    fieldNames: {record_id: "样例 ID", job_title: "原始标题", source_name: "来源", status: "样例状态", deadline: "截止日期",
       district: "区域", major_restriction: "专业限制"},
     missing: "未标注",
     count: (shown, total) => "显示 " + shown + " / " + total + " 条样例",
     review: (id, count) => "候选组 " + id + " · " + count + " 个来源",
+    matchRules: {exact_title: "标题一致", title_variant: "标题变体"},
     conflicts: "冲突字段",
     noConflicts: "参与复核的非空字段一致。",
     noResults: "没有符合筛选条件的样例。",
@@ -107,11 +110,15 @@
     details.dataset.groupId = group.id;
     details.open = openGroups.has(String(group.id));
     const conflictText = group.conflicts.map((field) => words.fieldNames[field]).join(english ? ", " : "、");
-    const summary = words.review(group.id, group.recordIds.length) + (conflictText ? " · " + conflictText : "");
+    const summary = [
+      words.review(group.id, group.recordIds.length),
+      words.matchRules[group.rule],
+      conflictText,
+    ].filter(Boolean).join(" · ");
     details.append(element("summary", summary));
     details.append(element("p", conflictText ? words.conflicts + " · " + conflictText : words.noConflicts));
     const cards = element("div", undefined, "radar-sample-review-cards");
-    const fields = new Set(["record_id", "source_name", "deadline", "status", ...group.conflicts]);
+    const fields = new Set(["record_id", "job_title", "source_name", "deadline", "status", ...group.conflicts]);
     for (const id of group.recordIds) {
       const record = recordsById.get(id);
       const card = element("dl");
@@ -119,7 +126,16 @@
         const value = element("dd");
         if (field === "source_name") value.append(sourceLink(record));
         else if (field === "deadline") value.append(deadlineNode(record));
-        else value.textContent = localized(record[field]);
+        else if (field === "job_title") {
+          if (english) {
+            value.append(element("span", localized(record[field])), element("br"));
+            const original = element("span", record[field]);
+            original.lang = "zh-CN";
+            value.append(original);
+          } else {
+            value.textContent = record[field];
+          }
+        } else value.textContent = localized(record[field]);
         card.append(element("dt", words.fieldNames[field]), value);
       }
       cards.append(card);

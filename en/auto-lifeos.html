@@ -74,7 +74,7 @@
         </div>
       </div>
       <noscript><p>A repeated confirmation left stock at 1,320 g, with one committed deduction. An injected write failure restored the initial 1,500 g.</p></noscript>
-      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_confirmed_execution.py">Read the replay and atomicity tests ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/docs/workflow-evaluation.json">Download the observed test trace ↗</a></p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_confirmed_execution.py">Read the replay and atomicity tests ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/docs/workflow-evaluation.json">Download the observed test trace ↗</a></p>
     </section>
     <section class="case-section" id="walkthrough" aria-labelledby="walkthrough-title">
       <h2 id="walkthrough-title">Follow one request through the workflow</h2>
@@ -108,17 +108,17 @@
         <article>
           <h3>Explicit state</h3>
           <p><code>AgentState</code> holds retrieved evidence, the structured plan, both confirmation flags, actual quantities, and the transaction ID. A read-only pantry query bypasses recipe generation.</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/agent/graph.py">Read the LangGraph definition ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/agent/graph.py">Read the LangGraph definition ↗</a>
         </article>
         <article>
           <h3>Two confirmation gates</h3>
           <p>The first approval accepts the recipe. The second approves the quantities entered in the interface. The execution node checks both flags again before handing off to the database.</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/agent/nodes/execution.py">Read the execution node ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/agent/nodes/execution.py">Read the execution node ↗</a>
         </article>
         <article>
           <h3>Session isolation</h3>
           <p>Each Streamlit session gets a temporary SQLite file. New sessions start from the same sample pantry, and any pantry edits stay within the current session.</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/session_store.py">Read the session workspace ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/session_store.py">Read the session workspace ↗</a>
         </article>
       </div>
     </section>
@@ -129,17 +129,17 @@
         <article>
           <h3>Character n-gram evidence</h3>
           <p>The retriever indexes titles, text, and tags with 1–2 character n-gram TF-IDF. It returns up to three entries with positive cosine similarity. The Mock Provider records their IDs in the plan and selects recipes separately using stock, time, and preferences.</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/rag/retriever.py">Read the retriever ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/rag/retriever.py">Read the retriever ↗</a>
         </article>
         <article>
           <h3>Filter candidates, then score</h3>
           <p>Time limits and required ingredients gate eligibility. Meal type, soon-to-expire stock, and preferences affect ranking. Substitutions come from the recipe catalog, and nutrition estimates are recomputed using the selected ingredients.</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/services/recipes.py">Read recipe ranking ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/services/recipes.py">Read recipe ranking ↗</a>
         </article>
         <article>
           <h3>Validate with a typed plan</h3>
           <p>The Pydantic <code>MealPlan</code> holds canonical ingredient IDs, amounts, units, and cooking steps. Deterministic validation then checks expiry, allergies and dietary exclusions, quantity, unit compatibility, and plausible nutrition estimates.</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/agent/nodes/guardrails.py">Read the plan validator ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/agent/nodes/guardrails.py">Read the plan validator ↗</a>
         </article>
       </div>
     </section>
@@ -148,10 +148,17 @@
       <h2 id="transaction-title">Handle stale previews and partial failures</h2>
       <p>Pantry quantities can change between preview and confirmation. At submission, the transaction reloads active inventory rows and checks units, expiry, and availability. Inventory, meal plan, diet record, and completion audit commit in a single SQLite write transaction. An identical retry returns the original transaction. If the plan changes, both approvals and proposed usage are cleared.</p>
       <p class="case-callout">Each transaction line records the amount deducted, the previous and new quantity, and the unit. Undo adds back the amount recorded for that transaction and marks it reversed, preventing a second undo of the same record.</p>
-      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/database/transactions.py">Read deduction and undo ↗</a>
+      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/database/transactions.py">Read deduction and undo ↗</a>
       <h3>Inventory transaction regression tests</h3>
       <p>The revision converts duplicate ingredient amounts to the current pantry unit, then sums them before writing. A request for 800 g plus 0.8 kg against 1,500 g is rejected in full. Undo converts the historical deduction back to the current unit, so adding 180 g to 1.32 kg restores 1.50 kg. The linked tests verify aggregation, unit conversion, and full rollback.</p>
-      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_inventory_transactions.py">Read the inventory transaction tests ↗</a>
+      <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_inventory_transactions.py">Read the inventory transaction tests ↗</a>
+    </section>
+
+    <section class="case-section" id="zero-usage" aria-labelledby="zero-usage-title">
+      <h2 id="zero-usage-title">Unused ingredients and skipped meals</h2>
+      <p>When quantities are unset, the plan supplies the initial values. An explicit zero skips that ingredient. Inventory and actual nutrition use the remaining positive quantities. An empty list or all-zero submission completes the workflow as a skipped meal, with no stock write, meal plan or diet record.</p>
+      <p class="case-callout">In the sample, setting chicken to 0 g leaves 1,500 g in stock. Only broccoli is deducted, for an actual nutrition estimate of 68.0 kcal.</p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_confirmed_execution.py">Read the zero-quantity and replay regressions ↗</a></p>
     </section>
 
     <section class="case-section" id="nutrition-estimates" aria-labelledby="nutrition-title">
@@ -162,7 +169,7 @@
         <div><dt>Actual-quantity sample estimate</dt><dd>216.5 kcal</dd></div>
       </dl>
       <p>Regression tests cover equivalent inputs in grams and kilograms, missing nutrition data, historical records after undo, and transaction rollback.</p>
-      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_confirmed_execution.py">Read the actual-quantity regressions ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/actions/workflows/verify.yml">View GitHub Actions verification ↗</a></p>
+      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_confirmed_execution.py">Read the actual-quantity regressions ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/actions/workflows/verify.yml">View GitHub Actions verification ↗</a></p>
     </section>
 
     <section class="case-section" id="verification" aria-labelledby="verification-title">
@@ -176,12 +183,12 @@
         <article>
           <h3>Only the first step is approved</h3>
           <p>The confirmation regression test starts with 1,500 g of chicken breast. Approving the recipe leaves 1,500 g in stock. Approving the quantities brings it to 1,320 g.</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_confirmation_guards.py">Read the confirmation tests ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_confirmation_guards.py">Read the confirmation tests ↗</a>
         </article>
         <article>
           <h3>A new session opens the demo</h3>
           <p>The new session starts with its own initial pantry. A deduction in the first session changes only that session.</p>
-          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/fb43dbd700b2f63f6bba8b1472899c996765226e/tests/test_session_isolation.py">Read the session isolation tests ↗</a>
+          <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo/blob/2d5a4592b4f2aad32cbb00cc22bceeb7a10d484c/tests/test_session_isolation.py">Read the session isolation tests ↗</a>
         </article>
       </div>
       <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo#测试">Installation and test commands ↗</a></p>

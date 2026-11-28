@@ -81,13 +81,13 @@
       <h2 id="engineering-title">Implementation choices</h2>
       <div class="case-grid">
         <article><h3>Check the public sample markers first</h3><p>Only rows marked <code>is_sample=true</code> and <code>verification_status=sample_only</code> reach tables, filters, or downloads. A missing marker column yields an empty public view.</p></article>
-        <article><h3>Separate deduplication from review</h3><p>The dedupe key includes source ID and URL, keeping the first row per key. Candidate groups match on normalized company, title, city, stage, and graduation year, and require two distinct source hosts.</p></article>
+        <article><h3>Separate deduplication from review</h3><p>The dedupe key includes source ID and URL, keeping the first row per key. Candidate groups require matching company, city, stage, and graduation year across two hosts. A short list of specific titles accepts role-suffix variants and retains qualifiers such as seniority, internships, and team names.</p></article>
         <article><h3>Keep both records and flag disagreements</h3><p>Each candidate retains its sample ID and source link. Conflicts compare populated values such as deadlines or statuses. Missing values stay visible for follow-up.</p></article>
       </div>
     </section>
     <section class="case-section" aria-labelledby="review-title">
       <h2 id="review-title">One review group keeps both sources</h2>
-      <p>The bundled CSV has ten anonymized sample rows. Two source records describe the same role at a fictional company in Shanghai, so the rules put them in one review group.</p>
+      <p>The bundled CSV has ten anonymized sample rows. One source adds a role suffix to the data analysis title at a fictional company in Shanghai. The title-variant rule places both original source records in one review group.</p>
       <div class="case-grid">
         <article>
           <h3>SAMPLE-001</h3>
@@ -102,6 +102,20 @@
           <p>The interface keeps both records and flags the conflicting deadline and status. Source links illustrate how to follow provenance. The listings are synthetic.</p>
         </article>
       </div>
+    </section>
+    <section class="case-section" id="title-variant-evaluation" aria-labelledby="title-variant-evaluation-title">
+      <h2 id="title-variant-evaluation-title">Compare title rules on labeled examples</h2>
+      <p>Nineteen hand-labeled synthetic pairs cover role-suffix variations and similar titles with different seniority, teams, cities, or recruitment stages.</p>
+      <div class="case-grid">
+        <article><h3>Exact match</h3><p>Recover 2/8 positive pairs for 25% recall. Both returned pairs are true matches.</p></article>
+        <article><h3>Supported title variants</h3><p>Recover 6/8 positive pairs for 75% recall. All six returned pairs are true matches. Both rules produce zero false positives on the 11 negative pairs.</p></article>
+        <article><h3>Remaining misses</h3><p>Two positive pairs use titles outside the list or synonyms with no confirmed equivalence. These figures describe performance on the synthetic fixture.</p></article>
+      </div>
+      <pre><code>python -m scripts.benchmark_title_matching</code></pre>
+      <ul>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/data/title_matching_fixture.json">Hand-labeled synthetic pairs</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/scripts/benchmark_title_matching.py">Comparison script</a></li>
+      </ul>
     </section>
     <section class="case-section" aria-labelledby="example-title">
       <h2 id="example-title">Walk through a filter</h2>
@@ -120,10 +134,10 @@ python -m streamlit run streamlit_app.py
 python -m pytest -q</code></pre>
       <p>The public data is anonymized. Bringing real sources into the pipeline would require validating each source’s parser and verification rules.</p>
       <ul>
-        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/1f26853b045c8ce51a2fdb98950b882ff392c1fe/data/sample_jobs.csv">Sample CSV</a></li>
-        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/1f26853b045c8ce51a2fdb98950b882ff392c1fe/public_demo/data.py">Sample admission, deduplication, and candidate grouping</a></li>
-        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/1f26853b045c8ce51a2fdb98950b882ff392c1fe/tests/test_public_demo.py">Sample admission and grouping tests</a></li>
-        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/1f26853b045c8ce51a2fdb98950b882ff392c1fe/backend/services/dedupe.py">Backend dedupe and change tracking</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/data/sample_jobs.csv">Sample CSV</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/public_demo/data.py">Sample admission, deduplication, and candidate grouping</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/tests/test_public_demo.py">Sample admission and grouping tests</a></li>
+        <li><a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo/blob/b20315e328d789574a348e99656e9655f61eca3a/backend/services/dedupe.py">Backend dedupe and change tracking</a></li>
       </ul>
       <p>The in-page data comes directly from the Radar's sample loader and candidate grouping. Run this command in the portfolio checkout to check the published snapshot.</p>
       <pre><code>python scripts/export-radar-sample.py ../shanghai-2027-job-radar-demo --check</code></pre>
