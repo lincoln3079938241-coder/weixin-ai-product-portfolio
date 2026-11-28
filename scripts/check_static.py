@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
+from sync_inventory_replay import read_asset
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -104,6 +106,19 @@ def check_assets() -> None:
         raise AssertionError(f"Missing required assets: {missing}")
 
 
+def check_inventory_replay() -> None:
+    replay = read_asset()
+    reference = f"/blob/{replay['revision']}/docs/workflow-evaluation.json"
+    for relative in ("auto-lifeos.html", "en/auto-lifeos.html"):
+        html = (ROOT / relative).read_text(encoding="utf-8")
+        if reference not in html:
+            raise AssertionError(f"{relative} does not cite the source of its replay data.")
+        for scenario in replay["scenarios"]:
+            if f'value="{scenario}"' not in html:
+                raise AssertionError(f"{relative} is missing replay scenario {scenario}.")
+    print(f"Both Auto-LifeOS pages cite replay source {replay['revision']}.")
+
+
 if __name__ == "__main__":
     cli = ArgumentParser(description="Check portfolio pages and their linked artifacts.")
     cli.add_argument("--html-only", action="store_true", help="Check pages and assets without inspecting PDF contents.")
@@ -113,6 +128,7 @@ if __name__ == "__main__":
     for page in html_files:
         relative_path = page.relative_to(ROOT).as_posix()
         check_html(relative_path, "en" if relative_path.startswith("en/") else "zh-CN")
+    check_inventory_replay()
     if args.html_only:
         print("HTML validation passed.")
         raise SystemExit(0)

@@ -1,0 +1,86 @@
+.radar-sample-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(8rem, 1fr);
+  gap: .8rem 1.2rem;
+  align-items: end;
+}
+.radar-sample-field {
+  display: grid;
+  gap: .22rem;
+  min-width: 0;
+}
+.radar-sample-field > label {
+  font-size: .9rem;
+  font-weight: 680;
+  color: var(--muted);
+}
+.radar-sample-field input, .radar-sample-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: .5rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+}
+.radar-sample-review-filter {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .88rem;
+}
+.radar-sample-review-filter input { accent-color: var(--blue); }
+.radar-sample-summary {
+  margin: .8rem 0 .4rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.radar-sample-results th[scope="row"] { font-weight: 680; }
+.radar-sample-results th[scope="row"] small {
+  display: block;
+  font-weight: normal;
+  color: var(--muted);
+}
+.radar-sample-results td:last-child time { white-space: nowrap; }
+.radar-sample-results a:focus-visible,
+.radar-sample-form :is(input, select):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.radar-sample-results .tool-state { display: inline-block; margin-top: .28rem; }
+.radar-sample-reviews { margin-top: 1rem; }
+.radar-sample-review {
+  margin-top: .65rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--warm);
+}
+.radar-sample-review summary {
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.radar-sample-review p { margin: .45rem 0; font-size: .88rem; }
+.radar-sample-review-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .55rem;
+}
+.radar-sample-review-cards dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .22rem .65rem;
+  margin: 0;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--white);
+  font-size: .83rem;
+}
+.radar-sample-review-cards dt { color: var(--muted); }
+.radar-sample-review-cards dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .radar-sample-form { grid-template-columns: 1fr; }
+  .radar-sample-results th, .radar-sample-results td { padding-inline: .3rem; }
+}
+

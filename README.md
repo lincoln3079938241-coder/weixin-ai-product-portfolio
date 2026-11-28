@@ -23,3 +23,16 @@ node --test scripts/drivemate.test.cjs
 ```
 
 运行完整的静态检查需要 `pypdf`，用于核对已归档的 PDF。各数据案例独立的复算命令和固定版本见详情页。
+
+## 更新 Auto-LifeOS 回放
+
+回放数据由 Auto-LifeOS 的工作流评测生成。切换回放版本时，先在目标提交运行
+`python -m services.experiments` 并将输出保存为 `workflow-evaluation.json`，再导入同一提交的数据。
+
+```sh
+python scripts/sync_inventory_replay.py workflow-evaluation.json --revision AUTO_LIFEOS_COMMIT_SHA
+python scripts/sync_inventory_replay.py workflow-evaluation.json --check
+python scripts/check_static.py --html-only
+```
+
+将中英文详情页的轨迹链接更新到同一个提交。检查脚本会核对页面的来源链接与导入数据。

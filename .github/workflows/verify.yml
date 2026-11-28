@@ -1,0 +1,34 @@
+name: Verify portfolio evidence
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check local references and examples
+        run: |
+          python scripts/check_static.py --html-only
+          node --test scripts/*.test.cjs
+      - name: Match the website replay to the referenced release
+        run: |
+          revision="$(python scripts/sync_inventory_replay.py --print-revision)"
+          curl --fail --silent --show-error --location --max-time 30 --output "$RUNNER_TEMP/workflow-evaluation.json" "https://raw.githubusercontent.com/lincoln3079938241-coder/auto-lifeos-demo/$revision/docs/workflow-evaluation.json"
+          python scripts/sync_inventory_replay.py "$RUNNER_TEMP/workflow-evaluation.json" --check
