@@ -1,10 +1,14 @@
-name: Verify portfolio evidence
+name: Verify and deploy portfolio
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -13,6 +17,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,12 +30,43 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Check local references and examples
+      - name: Assemble Pages artifact
         run: |
-          python scripts/check_static.py --html-only
+          site="$RUNNER_TEMP/portfolio"
+          mkdir -p "$site/scripts"
+          cp -- ./*.html ./*.css "$site/"
+          cp -R -- assets en "$site/"
+          cp -- scripts/*.js "$site/scripts/"
+      - name: Check published links and interactive behavior
+        run: |
+          python scripts/check_static.py --site-dir "$RUNNER_TEMP/portfolio" --html-only
           node --test scripts/*.test.cjs
-      - name: Match the website replay to the referenced release
+      - name: Match replay data to the referenced source release
         run: |
           revision="$(python scripts/sync_inventory_replay.py --print-revision)"
-          curl --fail --silent --show-error --location --max-time 30 --output "$RUNNER_TEMP/workflow-evaluation.json" "https://raw.githubusercontent.com/lincoln3079938241-coder/auto-lifeos-demo/$revision/docs/workflow-evaluation.json"
+          curl --fail --silent --show-error --location --retry 2 --max-time 25 --output "$RUNNER_TEMP/workflow-evaluation.json" "https://raw.githubusercontent.com/lincoln3079938241-coder/auto-lifeos-demo/$revision/docs/workflow-evaluation.json"
           python scripts/sync_inventory_replay.py "$RUNNER_TEMP/workflow-evaluation.json" --check
+      - name: Configure Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Upload the verified artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/portfolio
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -107,7 +107,7 @@ def check_assets() -> None:
 
 
 def check_inventory_replay() -> None:
-    replay = read_asset()
+    replay = read_asset(ROOT / "assets/inventory-replay-data.js")
     reference = f"/blob/{replay['revision']}/docs/workflow-evaluation.json"
     for relative in ("auto-lifeos.html", "en/auto-lifeos.html"):
         html = (ROOT / relative).read_text(encoding="utf-8")
@@ -122,7 +122,9 @@ def check_inventory_replay() -> None:
 if __name__ == "__main__":
     cli = ArgumentParser(description="Check portfolio pages and their linked artifacts.")
     cli.add_argument("--html-only", action="store_true", help="Check pages and assets without inspecting PDF contents.")
+    cli.add_argument("--site-dir", type=Path, default=ROOT, help="Check the staged Pages artifact.")
     args = cli.parse_args()
+    ROOT = args.site_dir.resolve()
     check_assets()
     html_files = sorted((*ROOT.glob("*.html"), *ROOT.glob("en/*.html")))
     for page in html_files:
