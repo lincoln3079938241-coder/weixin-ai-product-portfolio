@@ -30,17 +30,8 @@
   </header>
   <main id="main" class="portfolio-shell">
     <section class="portfolio-intro" aria-labelledby="title">
-      <div class="intro-copy">
-        <h1 id="title">项目作品集</h1>
-        <p>AI 工作流、数据系统与应用建模。每个项目都记录怎样实现、怎么验证，以及结果在什么条件下成立。</p>
-        <a class="intro-button" href="#projects">浏览全部项目 <span aria-hidden="true">↓</span></a>
-      </div>
-      <aside class="intro-feature" aria-labelledby="feature-title">
-        <p>Auto-LifeOS · 样例事务</p>
-        <h2 id="feature-title">从需求到库存更新</h2>
-        <ol class="feature-steps"><li><span>初始库存</span><b>1,500 g</b></li><li><span>第一次确认</span><b>1,500 g</b></li><li><span>实际用量确认</span><b>1,320 g</b></li></ol>
-        <a href="auto-lifeos.html#workflow-replay">查看事务回放 <span aria-hidden="true">→</span></a>
-      </aside>
+      <h1 id="title">项目作品集</h1>
+      <p>AI 工作流、数据工程与应用建模。每个案例先展示一个结果，再说明怎么验证。</p>
     </section>
     <section class="portfolio-section" id="projects" aria-labelledby="project-title">
       <div class="portfolio-section-heading">
@@ -54,66 +45,42 @@
       </div>
       <p class="visually-hidden" id="project-count" role="status" data-template="显示 {count} 个项目"></p>
       <div class="project-grid" id="project-grid">
-      <article class="project-card project-card--auto" data-project-kind="agents" id="work">
-        <div class="project-visual"><img src="assets/screenshots/auto-02-result.jpg" alt="由 Auto-LifeOS 生成的备餐方案和食材用量" decoding="async"></div>
-        <div class="project-body">
-          <p class="project-stage">可运行演示</p>
-          <h3>Auto-LifeOS</h3>
-          <p class="project-description">把自然语言请求变成可确认、可撤销的库存操作。</p>
-          <p class="project-evidence">LangGraph · 幂等写入与原子回滚</p>
-          <div class="project-actions"><a class="case-link" href="auto-lifeos.html" aria-label="项目详情 · Auto-LifeOS">项目详情 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo" aria-label="源代码 · Auto-LifeOS">源代码 <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="project-card project-card--retail" data-project-kind="analysis" id="analytics">
-        <div class="project-visual"><img src="assets/nus/retail-campaign-lift.png" alt="按十分位分组的活动观察响应率" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <p class="project-stage">可复现分析</p>
-          <h3>零售决策分析</h3>
-          <p class="project-description">用活动响应排序、购物篮关联和需求预测解释零售决策。</p>
-          <p class="project-evidence">按家庭分组留出 · 0.826 ROC-AUC</p>
-          <div class="project-actions"><a class="case-link" href="retail-analytics.html" aria-label="项目详情 · 零售决策分析">项目详情 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics" aria-label="源代码 · 零售决策分析">源代码 <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="project-card project-card--radar" data-project-kind="engineering">
-        <div class="project-visual"><img src="assets/screenshots/radar-02-filter.jpg" alt="岗位雷达的字段筛选与样例结果" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <p class="project-stage">可运行演示</p>
-          <h3>秋招岗位雷达</h3>
-          <p class="project-description">把分散岗位整理成可筛选、有来源的记录，明确标出待核验数据。</p>
-          <p class="project-evidence">双标记准入 · 跨来源冲突检测</p>
-          <div class="project-actions"><a class="case-link" href="job-radar.html#sample-browser" aria-label="试玩样例 · 秋招岗位雷达">试玩样例 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo" aria-label="源代码 · 秋招岗位雷达">源代码 <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="project-card project-card--energy" data-project-kind="analysis">
-        <div class="project-visual"><img src="assets/nus/energy-forecast.png" alt="月度用电峰值的留出期实际值和预测值" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <p class="project-stage">可复现分析</p>
-          <h3>新加坡用电峰值预测</h3>
-          <p class="project-description">从分散工作表构建月度序列，比较 Holt–Winters 与季节性基线。</p>
-          <p class="project-evidence">24 个月时间留出 · 107.8 MW MAE</p>
-          <div class="project-actions"><a class="case-link" href="energy-forecasting.html" aria-label="项目详情 · 新加坡用电峰值预测">项目详情 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/singapore-energy-forecasting" aria-label="源代码 · 新加坡用电峰值预测">源代码 <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="project-card project-card--retention" data-project-kind="analysis">
-        <div class="project-visual"><img src="assets/nus/netflix-topics.png" alt="七个公开评论主题的占比" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <p class="project-stage">可复现分析</p>
-          <h3>流媒体留存模型审计</h3>
-          <p class="project-description">用合成流失数据做特征消融，独立分析公开评论主题。</p>
-          <p class="project-evidence">移除主导行为特征后 AUC 0.998 → 0.649</p>
-          <div class="project-actions"><a class="case-link" href="streaming-retention.html" aria-label="项目详情 · 流媒体留存模型审计">项目详情 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics" aria-label="源代码 · 流媒体留存模型审计">源代码 <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="project-card project-card--drive" data-project-kind="agents">
-        <div class="project-visual"><div class="mini-diagram" aria-hidden="true"><span>工具回执</span><i>→</i><strong>决策状态</strong><div><b>确认</b><b>核验</b><b>拦截</b></div></div></div>
-        <div class="project-body">
-          <p class="project-stage">交互原型</p>
-          <h3>DriveMate</h3>
-          <p class="project-description">用模拟工具回执检验出行工作流如何处理异常、超时和待确认决策。</p>
-          <p class="project-evidence">5 个交互场景 · 6 项断言测试</p>
-          <div class="project-actions"><a class="case-link" href="drivemate.html" aria-label="项目详情 · DriveMate">项目详情 <span aria-hidden="true">→</span></a></div>
-        </div>
-      </article>
+        <article class="project-card project-card--auto" data-project-kind="agents" id="work">
+          <div class="project-head"><p class="project-stage">样例回放</p><h3>Auto-LifeOS</h3></div>
+          <div class="project-visual"><dl class="result-steps"><div><dt>扣减后</dt><dd>1,320 g</dd></div><div><dt>重复提交</dt><dd>1,320 g</dd></div><div><dt>撤销后</dt><dd>1,500 g</dd></div></dl></div>
+          <p class="project-description">同一次确认重试时沿用原交易，撤销可恢复样例库存。</p>
+          <div class="project-actions"><a class="case-link" href="auto-lifeos.html#workflow-replay" aria-label="回放库存事务 · Auto-LifeOS">回放库存事务 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo" aria-label="源代码 · Auto-LifeOS">源代码 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project-card project-card--retail" data-project-kind="analysis" id="analytics">
+          <div class="project-head"><p class="project-stage">历史留出</p><h3>零售决策分析</h3></div>
+          <div class="project-visual"><p class="result-punch"><b>62.4%</b><span>历史兑换覆盖率</span></p><div class="result-coverage" aria-hidden="true"><i></i></div></div>
+          <p class="project-description">取评分最高的约 20%，覆盖 250 次历史兑换中的 156 次。</p>
+          <div class="project-actions"><a class="case-link" href="retail-analytics.html#targeting" aria-label="试算触达预算 · 零售决策分析">试算触达预算 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics" aria-label="源代码 · 零售决策分析">源代码 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project-card project-card--radar" data-project-kind="engineering">
+          <div class="project-head"><p class="project-stage">样例试玩</p><h3>秋招岗位雷达</h3></div>
+          <div class="project-visual"><dl class="result-steps"><div><dt>来源 A 的截止日</dt><dd>9 月 15 日</dd></div><div><dt>来源 B 的截止日</dt><dd>9 月 20 日</dd></div></dl></div>
+          <p class="project-description">同一候选岗位的两条原始来源给出了不同日期和招聘状态。</p>
+          <div class="project-actions"><a class="case-link" href="job-radar.html?sample=SAMPLE-010#sample-browser" aria-label="比较两条来源 · 秋招岗位雷达">比较两条来源 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo" aria-label="源代码 · 秋招岗位雷达">源代码 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project-card project-card--energy" data-project-kind="analysis">
+          <div class="project-head"><p class="project-stage">原版历史留出</p><h3>新加坡用电峰值预测</h3></div>
+          <div class="project-visual"><dl class="result-bars"><div><dt>第 1–6 月</dt><dd><i class="result-bar" style="--value: 48.7%" aria-hidden="true"></i><b>48.7%</b></dd></div><div><dt>第 7–12 月</dt><dd><i class="result-bar" style="--value: 2.6%" aria-hidden="true"></i><b>2.6%</b></dd></div><div><dt>第 13–24 月</dt><dd><i class="result-bar" style="--value: 43%" aria-hidden="true"></i><b>43.0%</b></dd></div></dl></div>
+          <p class="project-description">与季节朴素法相比，整体 RMSE 降约 41%，中段改善只有 2.6%。</p>
+          <div class="project-actions"><a class="case-link" href="energy-forecasting.html#evidence" aria-label="查看分段误差 · 新加坡用电峰值预测">查看分段误差 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/singapore-energy-forecasting" aria-label="源代码 · 新加坡用电峰值预测">源代码 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project-card project-card--retention" data-project-kind="analysis">
+          <div class="project-head"><p class="project-stage">合成流失数据</p><h3>流媒体留存模型审计</h3></div>
+          <div class="project-visual"><dl class="result-bars"><div><dt>完整特征</dt><dd><i class="result-bar" style="--value: 99.8%" aria-hidden="true"></i><b>0.998</b></dd></div><div><dt>移除两项特征</dt><dd><i class="result-bar" style="--value: 64.9%" aria-hidden="true"></i><b>0.649</b></dd></div></dl></div>
+          <p class="project-description">去掉观看时长与登录间隔后，合成流失模型的 AUC 明显下降。</p>
+          <div class="project-actions"><a class="case-link" href="streaming-retention.html" aria-label="查看消融与评论分析 · 流媒体留存模型审计">查看消融与评论分析 <span aria-hidden="true">→</span></a><a class="source-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics" aria-label="源代码 · 流媒体留存模型审计">源代码 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project-card project-card--drive" data-project-kind="agents">
+          <div class="project-head"><p class="project-stage">交互原型</p><h3>DriveMate</h3></div>
+          <div class="project-visual"><p class="result-punch"><b>24 分钟</b><span>车辆回执时长</span></p><p class="decision-label">需要核验</p></div>
+          <p class="project-description">车辆回执已过去 24 分钟，超出 15 分钟有效期，系统要求重新核验。</p>
+          <div class="project-actions"><a class="case-link" href="drivemate.html#prototype" aria-label="试一个异常场景 · DriveMate">试一个异常场景 <span aria-hidden="true">→</span></a></div>
+        </article>
       </div>
     </section>
   </main>

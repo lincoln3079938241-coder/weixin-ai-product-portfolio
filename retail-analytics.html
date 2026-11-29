@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="零售决策分析：用交易、优惠券与商品数据检验活动响应排序、客群差异和需求预测基线。">
-  <meta property="og:title" content="Retail Decision Analytics｜陈蔚昕">
+  <meta property="og:title" content="零售决策分析｜陈蔚昕">
   <meta property="og:description" content="家庭分组验证、活动前价值层级与品类偏好的非因果决策证据。">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Retail Decision Analytics｜陈蔚昕</title>
+  <title>零售决策分析｜陈蔚昕</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="analysis-cases.css">
   <script defer src="scripts/case-navigation.js"></script>
   <style>
     .case-code {
@@ -22,7 +23,6 @@
     }
 
     .case-figure-grid + .case-grid { margin-top: 1rem; }
-    #campaign-budget { font: inherit; }
   </style>
 </head>
 <body>
@@ -33,29 +33,57 @@
   </header>
 
   <main class="case-main" id="main">
-    <section class="case-hero">
+    <section class="case-hero analysis-hero" aria-labelledby="retail-title">
       <div>
-        <h1>Retail<br>Decision Analytics<span>零售客群、活动响应与需求预测</span></h1>
-        <p class="lead">从 259.6 万条交易明细出发，评估活动触达顺序、商品组合和需求预测基线。</p>
-        <div class="metric-row">
-          <span><b>0.826</b> 留出集 ROC-AUC</span>
-          <span><b>3.79×</b> 最高评分十分位响应倍率</span>
-          <span><b>8 周</b> 每次预测窗</span>
+        <p class="eyebrow">零售分析 · 家庭分组留出</p>
+        <h1 id="retail-title">零售决策分析<span lang="en">Retail Decision Analytics</span></h1>
+        <p class="analysis-question">只选评分最高的 20%，能覆盖多少历史兑换？</p>
+        <p class="lead">用 2,096 条留出的活动记录，比较不同名单规模和历史兑换覆盖。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#targeting">试算触达预算 ↓</a>
+          <a class="button secondary" href="#protocol">查看验证口径</a>
         </div>
-        <a class="text-link" href="#targeting">试算触达预算 ↓</a>
       </div>
-      <figure>
-        <img src="assets/nus/retail-value-response.png" alt="按活动前价值分组的低、中、高三档历史响应率及置信区间">
-        <figcaption>活动前价值分层。区间按家庭重采样，保留同一家庭的重复活动记录。</figcaption>
-      </figure>
+      <div class="analysis-panel retail-budget" id="targeting">
+        <p class="eyebrow">历史留出 · 250 次兑换</p>
+        <h2>触达预算与历史兑换覆盖</h2>
+        <div class="lab-controls" id="campaign-budget-control" hidden>
+          <label for="campaign-budget">选入评分最高的</label>
+          <select id="campaign-budget">
+            <option value="1">前 10%</option>
+            <option value="2" selected>前 20%</option>
+            <option value="3">前 30%</option>
+            <option value="4">前 40%</option>
+            <option value="5">前 50%</option>
+            <option value="6">前 60%</option>
+            <option value="7">前 70%</option>
+            <option value="8">前 80%</option>
+            <option value="9">前 90%</option>
+            <option value="10">全部</option>
+          </select>
+        </div>
+        <div role="status">
+          <p class="retail-budget-result"><strong id="campaign-coverage">62.4%</strong><span>历史兑换覆盖</span></p>
+          <p class="retail-budget-details">
+            <span><b id="campaign-responses">156</b> / 250 次历史兑换</span>
+            <span><b id="campaign-exposures">420</b> 条入选记录</span>
+            <span><b id="campaign-response-rate">37.14%</b> 入选兑换率</span>
+          </p>
+        </div>
+        <div class="retail-budget-plot" id="campaign-plot" hidden aria-hidden="true"></div>
+        <div class="retail-budget-axis" id="campaign-axis" hidden aria-hidden="true"><span>前 10%</span><span>累计覆盖率</span><span>全部名单</span></div>
+        <p class="retail-budget-note">每档增加一个评分十分位。<a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/results/campaign_targeting_deciles.csv">查看十分位数据 ↗</a></p>
+      </div>
     </section>
+
+    <p class="retail-method-note">整组历史兑换率为 11.93%，最高评分十分位的历史兑换率为 45.24%，是整体的 3.79 倍。要估算实际新增兑换，需要随机对照。</p>
 
     <section class="case-section" id="protocol">
       <h2>数据口径与验证设计</h2>
       <div class="case-grid">
         <article>
           <h3>交易明细 → 购物篮 → 家庭</h3>
-          <p>商品表按商品 ID 做多对一关联。数量和销售额均为正的明细用于购买特征，购物频次按不同购物篮计数。数据包含 276,484 个购物篮，覆盖 2,500 个匿名家庭和 102 周。</p>
+          <p>研究从 259.6 万条交易明细出发，商品表按商品 ID 做多对一关联。数量和销售额均为正的明细用于购买特征，购物频次按不同购物篮计数。数据包含 276,484 个购物篮，覆盖 2,500 个匿名家庭和 102 周。</p>
         </article>
         <article>
           <h3>家庭 × 活动记录</h3>
@@ -70,42 +98,12 @@
       <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/src/pipeline.py#L224-L367">查看活动特征与分组验证代码</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/results/campaign_model_metrics.csv">查看完整模型指标</a></p>
     </section>
 
-    <section class="case-section" id="targeting">
-      <h2>触达预算与响应覆盖</h2>
-      <p>将留出记录按模型评分从高到低排列，选入不同数量的十分位，观察名单内的历史兑换率和对全部历史兑换的覆盖率。</p>
-      <div class="case-callout">
-        <div id="campaign-budget-control" hidden>
-          <label for="campaign-budget">选入评分最高的</label>
-          <select id="campaign-budget" class="button secondary">
-            <option value="1">前 10%</option>
-            <option value="2" selected>前 20%</option>
-            <option value="3">前 30%</option>
-            <option value="4">前 40%</option>
-            <option value="5">前 50%</option>
-            <option value="6">前 60%</option>
-            <option value="7">前 70%</option>
-            <option value="8">前 80%</option>
-            <option value="9">前 90%</option>
-            <option value="10">全部</option>
-          </select>
-        </div>
-        <div class="metric-row" role="status">
-          <span><b id="campaign-exposures">420</b> 条入选记录</span>
-          <span><b id="campaign-responses">156</b> 次历史兑换</span>
-          <span><b id="campaign-response-rate">37.14%</b> 入选兑换率</span>
-          <span><b id="campaign-coverage">62.4%</b> 历史兑换覆盖</span>
-        </div>
-        <p>整组留出记录的历史兑换率为 11.93%。最高评分十分位为 45.24%，是整体的 3.79 倍。以上可用于比较名单规模，估计新增兑换需要随机对照。</p>
-      </div>
-      <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/retail-decision-analytics/blob/ac8afa3c56c4c12c7b2c12087c41cc31d6998691/results/campaign_targeting_deciles.csv">查看十分位数据</a></p>
-    </section>
-
     <section class="case-section" id="evidence">
       <h2>客群与商品决策</h2>
       <div class="case-figure-grid">
         <figure>
-          <img src="assets/nus/retail-campaign-lift.png" alt="活动响应模型的累计捕获与十分位观察响应率" loading="lazy">
-          <figcaption>家庭分组留出结果，涵盖累计响应覆盖与各十分位兑换率。</figcaption>
+          <img src="assets/nus/retail-value-response.png" alt="按活动前价值分组的低、中、高三档历史响应率及置信区间" loading="lazy">
+          <figcaption>活动前价值分层。区间按家庭重采样，保留同一家庭的重复活动记录。</figcaption>
         </figure>
         <figure>
           <img src="assets/nus/retail-segment-category.png" alt="客群与品类购买指数热力图" loading="lazy">
@@ -193,11 +191,24 @@
     const campaignResponses = document.getElementById('campaign-responses');
     const campaignResponseRate = document.getElementById('campaign-response-rate');
     const campaignCoverage = document.getElementById('campaign-coverage');
+    const campaignPlot = document.getElementById('campaign-plot');
+    const campaignAxis = document.getElementById('campaign-axis');
     const totalResponses = campaignDeciles.reduce((total, decile) => total + decile.responses, 0);
     const integerFormat = new Intl.NumberFormat('zh-CN');
 
+    let cumulativeResponses = 0;
+    const bars = campaignDeciles.map(decile => {
+      cumulativeResponses += decile.responses;
+      const bar = document.createElement('span');
+      bar.style.setProperty('--coverage', (100 * cumulativeResponses / totalResponses).toFixed(1) + '%');
+      campaignPlot.append(bar);
+      return bar;
+    });
+
     function updateBudget() {
-      const selectedDeciles = campaignDeciles.slice(0, Number(campaignBudget.value));
+      const selectedCount = Number(campaignBudget.value);
+      const selectedDeciles = campaignDeciles.slice(0, selectedCount);
+      bars.forEach((bar, index) => bar.classList.toggle('is-active', index === selectedCount - 1));
       let records = 0;
       let responses = 0;
       for (const decile of selectedDeciles) {
@@ -213,6 +224,8 @@
     updateBudget();
     campaignBudget.addEventListener('change', updateBudget);
     document.getElementById('campaign-budget-control').hidden = false;
+    campaignPlot.hidden = false;
+    campaignAxis.hidden = false;
   </script>
 </body>
 </html>

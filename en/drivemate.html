@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Exercise the decision flow with five synthetic tool scenarios. The prototype detects stale observations, timeouts and conflicts before enabling confirmation.">
+  <meta name="description" content="Explore five synthetic tool scenarios. The prototype pauses confirmation when vehicle data exceeds its 15-minute freshness limit.">
   <title>DriveMate | Interactive prototype</title>
   <link rel="canonical" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/en/drivemate.html">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../agent-cases.css">
   <script defer src="../scripts/case-navigation.js"></script>
   <script defer src="../scripts/drivemate-core.js"></script>
   <script defer src="../scripts/drivemate-ui.js"></script>
@@ -21,34 +22,47 @@
     </nav>
   </header>
   <main id="main" class="case-main">
-    <section class="case-hero" aria-labelledby="case-title">
-      <div>
-        <p class="eyebrow">Interactive prototype · Workflow orchestration</p>
-        <h1 id="case-title">DriveMate<span>How a trip assistant handles incomplete tool data</span></h1>
-        <p class="lead">Exercise the decision flow with five synthetic tool scenarios. The prototype detects stale observations, timeouts and conflicts before enabling confirmation.</p>
-        <div class="hero-actions"><a class="button primary" href="#prototype">Try a scenario ↓</a></div>
+    <section class="case-hero case-hero--evidence" aria-labelledby="case-title">
+      <div class="case-evidence-intro">
+        <p class="eyebrow">Interactive prototype</p>
+        <h1 id="case-title">DriveMate<span>When the trip assistant allows confirmation</span></h1>
+        <p class="lead">The route, vehicle, charging and calendar checks must pass before confirmation. Switch among five simulated scenarios to see when the assistant allows confirmation, requests review, or blocks the plan.</p>
       </div>
-      <div class="case-visual">
-        <h2>Prototype decision flow</h2>
-        <ol class="decision-flow"><li>Read synthetic responses</li><li>Check freshness and status</li><li>Choose a decision branch</li><li>Wait for explicit confirmation</li></ol>
-        <p>Route, vehicle, charging and calendar tools have independent states. Evidence remains visible throughout.</p>
+      <div class="case-visual trip-prototype" id="prototype" tabindex="-1" aria-labelledby="prototype-title">
+        <p class="case-result-kind">Simulated tool responses</p>
+        <h2 id="prototype-title">Try a trip decision</h2>
+        <div class="trip-state" id="trip-state" role="status" data-state="review">
+          <strong id="trip-outcome">Review required</strong>
+          <p id="trip-reason">The vehicle response is 24 minutes old, exceeding the 15-minute limit. Refresh the vehicle status.</p>
+        </div>
+        <fieldset class="trip-scenarios" id="trip-scenarios" disabled>
+          <legend>Switch scenarios</legend>
+          <div class="trip-scenario-options">
+            <label class="trip-option"><input type="radio" name="trip-scenario" value="stale_vehicle" checked><span>Stale vehicle data<small>Review</small></span></label>
+            <label class="trip-option"><input type="radio" name="trip-scenario" value="nominal"><span>Complete inputs<small>Confirm</small></span></label>
+            <label class="trip-option"><input type="radio" name="trip-scenario" value="vehicle_alert"><span>Vehicle alert<small>Block</small></span></label>
+            <label class="trip-option"><input type="radio" name="trip-scenario" value="charging_timeout"><span>Charging timeout<small>Review</small></span></label>
+            <label class="trip-option"><input type="radio" name="trip-scenario" value="calendar_conflict"><span>Calendar conflict<small>Review</small></span></label>
+          </div>
+        </fieldset>
+        <div class="trip-actions">
+          <button type="button" class="button primary" id="trip-confirm" disabled>Simulate confirmation</button>
+          <a href="#trip-evidence-details">View tool responses ↓</a>
+        </div>
+        <noscript><p>Enable JavaScript to switch scenarios. The default scenario and decision rules are available below.</p></noscript>
+      </div>
+      <div class="case-evidence-actions">
+        <div class="hero-actions"><a class="text-link" href="#rules">View the decision rules ↓</a></div>
       </div>
     </section>
-    <section class="case-section" id="prototype" aria-labelledby="prototype-title">
-      <h2 id="prototype-title">Interactive scenarios</h2>
-      <p>Change the scenario to see how four tool responses affect the decision. A new scenario resets the prototype to its starting state.</p>
-      <div class="lab-panel" id="trip-prototype">
-        <div class="lab-controls">
-          <label for="trip-scenario">Choose a scenario</label>
-          <select id="trip-scenario"><option value="nominal">Complete inputs</option><option value="stale_vehicle">Stale vehicle data</option><option value="vehicle_alert">Vehicle alert</option><option value="charging_timeout">Charging tool timeout</option><option value="calendar_conflict">Calendar conflict</option></select>
-          <button type="button" class="button primary" id="trip-confirm" disabled>Simulate confirmation</button>
-        </div>
-        <p class="lab-result" id="trip-state" role="status">Waiting for tool responses</p>
-        <div class="table-scroll"><table class="evidence-table">
-          <thead><tr><th scope="col">Tool</th><th scope="col">Status</th><th scope="col">Response</th></tr></thead>
+    <section class="case-section" id="trip-evidence-details" aria-labelledby="trip-evidence-title">
+      <h2 id="trip-evidence-title">Tool responses and system assessments</h2>
+      <p>Tools report their own status and update time. The prototype applies freshness and alert rules to assess each response while retaining the original evidence.</p>
+      <div class="table-scroll lab-panel" role="region" tabindex="0" aria-label="Simulated tool responses">
+        <table class="evidence-table">
+          <thead><tr><th scope="col">Tool</th><th scope="col">Reported response</th><th scope="col">System assessment</th></tr></thead>
           <tbody id="trip-evidence"></tbody>
-        </table></div>
-        <noscript><p>Enable JavaScript to run the scenario. The decision rules are documented below.</p></noscript>
+        </table>
       </div>
     </section>
     <section class="case-section" id="rules" aria-labelledby="rules-title">

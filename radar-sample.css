@@ -84,3 +84,58 @@
   .radar-sample-results th, .radar-sample-results td { padding-inline: .3rem; }
 }
 
+.radar-case-hero { gap: clamp(1rem, 3.5vw, 3rem); }
+.radar-case-hero .hero-actions { gap: .45rem; margin-bottom: .3rem; }
+.radar-hero-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .85rem; }
+.radar-hero-links a { display: inline-flex; align-items: center; min-height: 2.35rem; }
+.radar-hero-evidence {
+  min-width: 0;
+  padding: clamp(.85rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--white);
+}
+.radar-hero-note, .radar-hero-source {
+  margin: 0 0 .32rem;
+  font-size: .76rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.radar-hero-evidence h2 { margin: 0 0 .8rem; font-size: clamp(1.25rem, 2.5vw, 1.85rem); }
+.radar-hero-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+.radar-hero-records article {
+  display: flex;
+  flex-direction: column;
+  padding: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--paper);
+}
+.radar-hero-records h3 { margin: 0 0 .65rem; font-size: clamp(.95rem, 1.6vw, 1.12rem); overflow-wrap: anywhere; }
+.radar-original-title { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; line-height: 1.4; }
+.radar-hero-records dl { margin: auto 0 0; font-size: .84rem; }
+.radar-hero-records dt { color: var(--muted); font-size: .72rem; }
+.radar-hero-records dd { margin: 0; font-weight: 700; }
+.radar-hero-records dd + dt { margin-top: .35rem; }
+.radar-benchmark-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .12rem .85rem;
+  margin-top: .72rem;
+  padding-top: .62rem;
+  border-top: 1px solid var(--line);
+  color: var(--blue);
+  font-size: .84rem;
+  text-decoration: none;
+}
+.radar-benchmark-link:hover small { text-decoration: underline; }
+.radar-benchmark-link small { flex-basis: 100%; }
+.radar-benchmark-link b { font-variant-numeric: tabular-nums; }
+@media (max-width: 48rem) {
+  .radar-case-hero { padding-block: 1.5rem; }
+  .radar-hero-records article { padding: .48rem; }
+}

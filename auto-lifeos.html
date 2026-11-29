@@ -13,6 +13,7 @@
   <link rel="alternate" hreflang="en" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/en/auto-lifeos.html">
   <title>Auto-LifeOS｜可回退的库存 Agent</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="agent-cases.css">
   <script defer src="assets/inventory-replay-data.js"></script>
   <script defer src="scripts/inventory-replay.js"></script>
   <script defer src="scripts/case-navigation.js"></script>
@@ -29,27 +30,30 @@
   </header>
 
   <main id="main" class="case-main">
-    <section class="case-hero" aria-labelledby="case-title">
-      <div>
+    <section class="case-hero case-hero--evidence" aria-labelledby="case-title">
+      <div class="case-evidence-intro">
         <p class="eyebrow">Agent 工作流 · 可运行 Demo</p>
         <h1 id="case-title">Auto-LifeOS<span>从自然语言到可撤销的库存事务</span></h1>
-        <p class="lead">根据饮食需求、时间限制和当前库存给出可执行方案。系统分别请求确认菜谱和实际用量，确认完成才更新库存，并提供撤销入口。</p>
-        <div class="metric-row">
-          <span><b>28</b> 道结构化菜谱</span>
-          <span><b>20</b> 项初始库存</span>
-          <span><b>2</b> 次显式确认</span>
-        </div>
+        <p class="lead">根据饮食需求生成菜谱，分别确认方案和实际用量。样例中，重复提交仍对应同一笔扣减事务，撤销后库存恢复。</p>
+      </div>
+      <div class="case-visual case-result" aria-labelledby="result-title">
+        <p class="case-result-kind">回归测试记录</p>
+        <h2 id="result-title">鸡胸肉库存变化</h2>
+        <ol class="case-result-steps">
+          <li><span>首次扣减</span><strong>1,320 <small>g</small></strong></li>
+          <li><span>重复提交</span><strong>1,320 <small>g</small></strong></li>
+          <li><span>撤销恢复</span><strong>1,500 <small>g</small></strong></li>
+        </ol>
+        <p>重复提交后，扣减记录仍为一条。</p>
+      </div>
+      <div class="case-evidence-actions">
         <div class="hero-actions">
-          <a class="button primary" href="#workflow-replay">回放验证场景</a>
+          <a class="button primary" href="#workflow-replay">回放这笔事务 ↓</a>
           <a class="button secondary" href="https://auto-lifeos-demo.streamlit.app/">打开在线 Demo ↗</a>
         </div>
         <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo">查看源码 ↗</a>
-        <p class="evidence-note">公开版使用确定性 Mock Provider、样例库存和合成知识条目。本地运行无需 API Key。</p>
+        <p class="evidence-note">公开演示使用样例库存、合成知识条目和确定性 Mock Provider，本地运行无需 API Key。</p>
       </div>
-      <figure>
-        <a href="assets/screenshots/auto-01-home.jpg"><img src="assets/screenshots/auto-01-home.jpg" alt="Auto-LifeOS 任务输入页，显示四步操作进度和示例请求"></a>
-        <figcaption>打开任务输入页大图</figcaption>
-      </figure>
     </section>
 
     <section class="case-section" id="workflow-replay" aria-labelledby="workflow-replay-title">
@@ -78,24 +82,32 @@
     </section>
     <section class="case-section" id="walkthrough" aria-labelledby="walkthrough-title">
       <h2 id="walkthrough-title">一条请求如何变成库存变更</h2>
-      <p>输入「今晚想吃高蛋白、低脂、30 分钟以内可以完成的食物」。这组实机截图展示方案、实际用量确认和事务结果。点击截图可查看原图。</p>
-      <div class="case-grid">
-        <article>
-          <h3>生成方案</h3>
-          <p>查看结构化用量和推荐理由。第一次确认接受当前菜谱。</p>
-          <a href="assets/screenshots/auto-02-result.jpg"><img src="assets/screenshots/auto-02-result.jpg" alt="展示鸡胸肉和西兰花方案、食材列表与推荐理由的结果页" loading="lazy"></a>
-        </article>
-        <article>
-          <h3>核对实际用量</h3>
-          <p>按实际消耗调整数量，查看扣减后的库存预览。</p>
-          <a href="assets/screenshots/auto-03-confirm.jpg"><img src="assets/screenshots/auto-03-confirm.jpg" alt="实际使用量表单包含计划用量、实际用量及预计剩余库存" loading="lazy"></a>
-        </article>
-        <article>
-          <h3>查看变更或撤销</h3>
-          <p>第二次确认后执行扣减，结果页显示每项食材的变更前后数量。</p>
-          <a href="assets/screenshots/auto-04-update.jpg"><img src="assets/screenshots/auto-04-update.jpg" alt="扣减结果展示库存变更前后数量和撤销按键" loading="lazy"></a>
-        </article>
-      </div>
+      <p>样例请求是一份 30 分钟内完成的高蛋白、低脂晚餐。展开可看输入、生成方案、用量确认和事务结果的实机截图。</p>
+      <details class="case-disclosure">
+        <summary>查看四个步骤的截图</summary>
+        <div class="case-grid case-walkthrough-grid">
+          <article>
+            <h3>输入饮食需求</h3>
+            <p>任务输入页显示操作进度和可选的示例请求。</p>
+            <a href="assets/screenshots/auto-01-home.jpg"><img src="assets/screenshots/auto-01-home.jpg" alt="Auto-LifeOS 任务输入页，显示四步操作进度和示例请求" loading="lazy"></a>
+          </article>
+          <article>
+            <h3>生成方案</h3>
+            <p>查看结构化用量和推荐理由。第一次确认接受当前菜谱。</p>
+            <a href="assets/screenshots/auto-02-result.jpg"><img src="assets/screenshots/auto-02-result.jpg" alt="展示鸡胸肉和西兰花方案、食材列表与推荐理由的结果页" loading="lazy"></a>
+          </article>
+          <article>
+            <h3>核对实际用量</h3>
+            <p>按实际消耗调整数量，查看扣减后的库存预览。</p>
+            <a href="assets/screenshots/auto-03-confirm.jpg"><img src="assets/screenshots/auto-03-confirm.jpg" alt="实际使用量表单包含计划用量、实际用量及预计剩余库存" loading="lazy"></a>
+          </article>
+          <article>
+            <h3>查看变更或撤销</h3>
+            <p>第二次确认后执行扣减，结果页显示每项食材的变更前后数量。</p>
+            <a href="assets/screenshots/auto-04-update.jpg"><img src="assets/screenshots/auto-04-update.jpg" alt="扣减结果展示库存变更前后数量和撤销按键" loading="lazy"></a>
+          </article>
+        </div>
+      </details>
     </section>
 
     <section class="case-section" id="architecture" aria-labelledby="architecture-title">

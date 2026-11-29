@@ -13,6 +13,7 @@
   <link rel="alternate" hreflang="en" href="https://lincoln3079938241-coder.github.io/weixin-ai-product-portfolio/en/auto-lifeos.html">
   <title>Auto-LifeOS | Reversible inventory agent</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../agent-cases.css">
   <script defer src="../assets/inventory-replay-data.js"></script>
   <script defer src="../scripts/inventory-replay.js"></script>
   <script defer src="../scripts/case-navigation.js"></script>
@@ -29,27 +30,30 @@
   </header>
 
   <main id="main" class="case-main">
-    <section class="case-hero" aria-labelledby="case-title">
-      <div>
+    <section class="case-hero case-hero--evidence" aria-labelledby="case-title">
+      <div class="case-evidence-intro">
         <p class="eyebrow">Agent workflow · Functional demo</p>
-        <h1 id="case-title">Auto-LifeOS<span>From a meal request to a reversible inventory transaction</span></h1>
-        <p class="lead">Auto-LifeOS uses meal preferences, time constraints, and current stock to propose a feasible recipe. It asks for separate approval of the recipe and actual quantities, then updates the pantry and offers undo.</p>
-        <div class="metric-row">
-          <span><b>28</b> structured recipes</span>
-          <span><b>20</b> initial pantry items</span>
-          <span><b>2</b> explicit confirmations</span>
-        </div>
+        <h1 id="case-title">Auto-LifeOS<span>A reversible inventory transaction</span></h1>
+        <p class="lead">Enter a meal request, then approve the recipe and actual quantities separately. In the sample, a repeated submission reuses the original deduction record. Undo restores the stock.</p>
+      </div>
+      <div class="case-visual case-result" aria-labelledby="result-title">
+        <p class="case-result-kind">Regression test record</p>
+        <h2 id="result-title">Chicken stock through the transaction</h2>
+        <ol class="case-result-steps">
+          <li><span>After deduction</span><strong>1,320 <small>g</small></strong></li>
+          <li><span>After retry</span><strong>1,320 <small>g</small></strong></li>
+          <li><span>After undo</span><strong>1,500 <small>g</small></strong></li>
+        </ol>
+        <p>The retry leaves one committed deduction record.</p>
+      </div>
+      <div class="case-evidence-actions">
         <div class="hero-actions">
-          <a class="button primary" href="#workflow-replay">Replay verified cases</a>
+          <a class="button primary" href="#workflow-replay">Replay this transaction ↓</a>
           <a class="button secondary" href="https://auto-lifeos-demo.streamlit.app/">Open online demo ↗</a>
         </div>
         <a class="text-link" href="https://github.com/lincoln3079938241-coder/auto-lifeos-demo">View source ↗</a>
-        <p class="evidence-note">The public demo uses a deterministic Mock Provider, sample inventory, and synthetic knowledge entries. Local runs require no API keys.</p>
+        <p class="evidence-note">The public demo uses sample inventory, synthetic knowledge entries, and a deterministic Mock Provider. Local runs require no API keys.</p>
       </div>
-      <figure>
-        <a href="../assets/screenshots/auto-01-home.jpg"><img src="../assets/screenshots/auto-01-home.jpg" alt="Auto-LifeOS task input page with four workflow steps and sample requests"></a>
-        <figcaption>Open the full-size task input screenshot</figcaption>
-      </figure>
     </section>
 
     <section class="case-section" id="workflow-replay" aria-labelledby="workflow-replay-title">
@@ -78,24 +82,32 @@
     </section>
     <section class="case-section" id="walkthrough" aria-labelledby="walkthrough-title">
       <h2 id="walkthrough-title">Follow one request through the workflow</h2>
-      <p>The example asks for a high-protein, low-fat dinner within 30 minutes. These screenshots show the recipe, quantity confirmation, and the resulting inventory transaction. Select each image to view it full size.</p>
-      <div class="case-grid">
-        <article>
-          <h3>Review the recipe</h3>
-          <p>Inspect the ingredient amounts and reasoning. The first confirmation accepts the recipe.</p>
-          <a href="../assets/screenshots/auto-02-result.jpg"><img src="../assets/screenshots/auto-02-result.jpg" alt="Result page showing a chicken and broccoli meal, ingredients, and the recommendation rationale" loading="lazy"></a>
-        </article>
-        <article>
-          <h3>Confirm actual use</h3>
-          <p>Adjust the amounts used and preview the resulting pantry quantities.</p>
-          <a href="../assets/screenshots/auto-03-confirm.jpg"><img src="../assets/screenshots/auto-03-confirm.jpg" alt="Quantity form showing planned quantities, actual quantities, and projected remaining stock" loading="lazy"></a>
-        </article>
-        <article>
-          <h3>Inspect the update or undo it</h3>
-          <p>The second confirmation commits the deduction. The result shows the quantity changes per ingredient.</p>
-          <a href="../assets/screenshots/auto-04-update.jpg"><img src="../assets/screenshots/auto-04-update.jpg" alt="Transaction result showing before-and-after inventory quantities and an undo button" loading="lazy"></a>
-        </article>
-      </div>
+      <p>The sample request asks for a high-protein, low-fat dinner within 30 minutes. Expand to see the request, recipe, quantity confirmation, and result in the running app.</p>
+      <details class="case-disclosure">
+        <summary>View all four walkthrough screenshots</summary>
+        <div class="case-grid case-walkthrough-grid">
+          <article>
+            <h3>Enter the meal request</h3>
+            <p>The task input screen shows workflow progress and sample requests.</p>
+            <a href="../assets/screenshots/auto-01-home.jpg"><img src="../assets/screenshots/auto-01-home.jpg" alt="Auto-LifeOS task input screen with four workflow steps and sample requests" loading="lazy"></a>
+          </article>
+          <article>
+            <h3>Review the recipe</h3>
+            <p>Inspect the ingredient amounts and reasoning. The first confirmation accepts the recipe.</p>
+            <a href="../assets/screenshots/auto-02-result.jpg"><img src="../assets/screenshots/auto-02-result.jpg" alt="Result page showing a chicken and broccoli meal, ingredients, and the recommendation rationale" loading="lazy"></a>
+          </article>
+          <article>
+            <h3>Confirm actual use</h3>
+            <p>Adjust the amounts used and preview the resulting pantry quantities.</p>
+            <a href="../assets/screenshots/auto-03-confirm.jpg"><img src="../assets/screenshots/auto-03-confirm.jpg" alt="Quantity form showing planned quantities, actual quantities, and projected remaining stock" loading="lazy"></a>
+          </article>
+          <article>
+            <h3>Inspect the update or undo it</h3>
+            <p>The second confirmation commits the deduction. The result shows the quantity changes per ingredient.</p>
+            <a href="../assets/screenshots/auto-04-update.jpg"><img src="../assets/screenshots/auto-04-update.jpg" alt="Transaction result showing before-and-after inventory quantities and an undo button" loading="lazy"></a>
+          </article>
+        </div>
+      </details>
     </section>
 
     <section class="case-section" id="architecture" aria-labelledby="architecture-title">

@@ -177,7 +177,13 @@
   keyword.addEventListener("input", render);
   city.addEventListener("change", render);
   reviewOnly.addEventListener("change", render);
+  const requestedSample = new URLSearchParams(window.location.search).get("sample");
+  const openSampleReview = reviewed.has(requestedSample);
+  if (openSampleReview) keyword.value = requestedSample;
   render();
+  if (openSampleReview) {
+    for (const details of reviews.querySelectorAll("details")) details.open = true;
+  }
   panel.hidden = false;
 })();
 

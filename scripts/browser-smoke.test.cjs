@@ -98,8 +98,11 @@ test("pages and interactive evidence work in the assembled site", {timeout: 5000
     return result.result.value;
   }
 
-  async function open(file, condition) {
-    const url = pathToFileURL(path.join(site, file)).href;
+  async function open(file, condition, {search = "", hash = ""} = {}) {
+    const address = pathToFileURL(path.join(site, file));
+    address.search = search;
+    address.hash = hash;
+    const url = address.href;
     await send("Page.navigate", {url});
     await poll(
       () => evaluate("location.href === " + JSON.stringify(url) + " && (" + condition + ")"),
@@ -109,6 +112,8 @@ test("pages and interactive evidence work in the assembled site", {timeout: 5000
 
   await send("Emulation.setDeviceMetricsOverride", {width:390, height:850, deviceScaleFactor:1, mobile:true});
   await open("index.html", 'document.querySelector("[data-filter=analysis]")?.offsetWidth > 0');
+  const directoryInView = await evaluate('document.querySelector("#projects").getBoundingClientRect().top < 450 && document.querySelector(".case-link").getBoundingClientRect().bottom < innerHeight');
+  assert.ok(directoryInView, "The project directory and first action should fit in the first mobile viewport.");
   const projects = await evaluate('(() => {document.querySelector("[data-filter=analysis]").click();return [...document.querySelectorAll("[data-project-kind]:not([hidden])")].map(card=>card.dataset.projectKind);})()');
   assert.deepEqual(projects, ["analysis", "analysis", "analysis"]);
 
@@ -116,7 +121,21 @@ test("pages and interactive evidence work in the assembled site", {timeout: 5000
   const radar = await evaluate('(() => {const keyword=document.getElementById("radar-sample-keyword");keyword.value="SAMPLE-010";keyword.dispatchEvent(new Event("input",{bubbles:true}));return [document.querySelectorAll("[data-radar-results] tr").length,document.querySelectorAll("[data-radar-reviews] a").length];})()');
   assert.deepEqual(radar, [1, 2]);
 
+  await open("job-radar.html", 'document.querySelectorAll("[data-radar-results] tr").length === 1 && !!document.querySelector("[data-radar-reviews] details[open]")',
+    {search:"?sample=SAMPLE-010", hash:"#sample-browser"});
+  const openedReview = await evaluate('document.querySelectorAll("[data-radar-reviews] details[open] a").length');
+  assert.equal(openedReview, 2);
+
   await open("auto-lifeos.html", 'document.querySelector("#inventory-replay")?.hidden === false');
   const replay = await evaluate('(() => {for(let i=0;i<3;i++)document.querySelector("[data-next]").click();return [document.querySelector("[data-stock]").textContent,document.querySelector("[data-transactions]").textContent];})()');
   assert.deepEqual(replay, ["1,320 g", "1"]);
+
+  await open("retail-analytics.html", 'document.getElementById("campaign-budget-control")?.hidden === false');
+  const coverage = await evaluate('(() => {const read=()=>document.getElementById("campaign-coverage").textContent;const initial=read();const budget=document.getElementById("campaign-budget");budget.value="3";budget.dispatchEvent(new Event("change",{bubbles:true}));return [initial,read()];})()');
+  assert.deepEqual(coverage, ["62.4%", "73.6%"]);
+
+  await open("drivemate.html", 'document.getElementById("trip-state")?.dataset.state === "review" && document.getElementById("trip-scenarios")?.disabled === false && document.querySelectorAll("#trip-evidence tr").length === 4');
+  const decisions = await evaluate('(() => {const state=document.getElementById("trip-state"), button=document.getElementById("trip-confirm");const stale=button.disabled;document.querySelector("input[name=trip-scenario][value=nominal]").click();return [stale,state.dataset.state,button.disabled];})()');
+  assert.deepEqual(decisions, [true, "awaiting_confirmation", false]);
+
 });

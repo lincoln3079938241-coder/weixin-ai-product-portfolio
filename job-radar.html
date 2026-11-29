@@ -21,21 +21,41 @@
     </nav>
   </header>
   <main id="main" class="case-main">
-    <section class="case-section case-hero">
+    <section class="case-section case-hero radar-case-hero">
       <div>
         <p class="eyebrow">数据工程 · 公开样例</p>
         <h1>2027 届秋招岗位雷达</h1>
-        <p class="lead">把分散的岗位线索整理成可追溯的清单。公开视图先校验样例标记，再标出跨来源的疑似重复与字段冲突。</p>
+        <p class="lead">同一条样例岗位，两处来源给出不同截止日期和状态。岗位雷达保留两条原始记录，标出需要复核的字段。</p>
         <div class="hero-actions">
-          <a class="button primary" href="#sample-browser">在本页试用 ↓</a>
-          <a class="button secondary" href="https://shanghai-2027-job-radar-demo.streamlit.app/">完整在线演示 ↗</a>
+          <a class="button primary" href="?sample=SAMPLE-010#sample-browser">对照两条岗位来源 ↓</a>
+          <a class="button secondary" href="job-radar.html#sample-browser">浏览全部 10 条样例</a>
+        </div>
+        <div class="radar-hero-links">
+          <a class="text-link" href="https://shanghai-2027-job-radar-demo.streamlit.app/">完整在线演示 ↗</a>
           <a class="text-link" href="https://github.com/lincoln3079938241-coder/shanghai-2027-job-radar-demo">源代码 ↗</a>
         </div>
       </div>
-      <figure>
-        <img src="assets/screenshots/radar-01-home.jpg" alt="岗位雷达的样例首页和筛选面板">
-        <figcaption>筛选界面示意，样例复核结果见下方。</figcaption>
-      </figure>
+      <section class="radar-hero-evidence" aria-labelledby="radar-hero-evidence-title">
+        <p class="radar-hero-note">构造样例</p>
+        <h2 id="radar-hero-evidence-title">同一岗位，两种截止日期</h2>
+        <div class="radar-hero-records">
+          <article>
+            <p class="radar-hero-source">SAMPLE-001 · 上海学生就业创业服务网</p>
+            <h3>数据分析岗<span class="radar-original-title">（脱敏示例）</span></h3>
+            <dl><dt>截止日期</dt><dd><time datetime="2026-09-15">9 月 15 日</time></dd><dt>状态</dt><dd>招聘中</dd></dl>
+          </article>
+          <article>
+            <p class="radar-hero-source">SAMPLE-010 · 苏州人才网</p>
+            <h3>数据分析<span class="radar-original-title">（脱敏示例）</span></h3>
+            <dl><dt>截止日期</dt><dd><time datetime="2026-09-20">9 月 20 日</time></dd><dt>状态</dt><dd>待开放</dd></dl>
+          </article>
+        </div>
+        <a class="radar-benchmark-link" href="#title-variant-evaluation">
+          <span><b>2/8 → 6/8</b> 检出正例</span>
+          <span><b>0/11</b> 负例误报</span>
+          <small>19 对标注合成样例 · 查看评测 ↓</small>
+        </a>
+      </section>
     </section>
     <section class="case-section" id="sample-browser" aria-labelledby="sample-browser-title">
       <h2 id="sample-browser-title">试用样例筛选与冲突复核</h2>
@@ -121,6 +141,7 @@
       <h2 id="example-title">走一遍筛选流程</h2>
       <p>在演示中选择「上海」和关键字「经营分析」。样例 SAMPLE-002 会保留来源链接，截止日期为空并标记「截止日期未标注」。这个场景用来检查系统怎样展示缺失字段。</p>
       <div class="case-figure-grid">
+        <figure><img loading="lazy" src="assets/screenshots/radar-01-home.jpg" alt="岗位雷达的样例概览和筛选面板"><figcaption>样例概览与筛选面板</figcaption></figure>
         <figure><img loading="lazy" src="assets/screenshots/radar-02-filter.jpg" alt="样例筛选结果"><figcaption>样例筛选结果</figcaption></figure>
         <figure><img loading="lazy" src="assets/screenshots/radar-03-sources.jpg" alt="来源与更新时间"><figcaption>来源与更新时间</figcaption></figure>
         <figure><img loading="lazy" src="assets/screenshots/radar-04-quality.jpg" alt="缺失字段和核验提示"><figcaption>缺失字段和核验提示</figcaption></figure>

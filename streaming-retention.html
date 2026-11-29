@@ -9,6 +9,7 @@
   <meta property="og:type" content="article">
   <title>流媒体留存模型审计｜陈蔚昕</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="streaming-retention.css">
   <script defer src="scripts/case-navigation.js"></script>
 </head>
 <body>
@@ -18,24 +19,36 @@
     <nav aria-label="项目导航"><a class="nav-cta" href="index.html#projects">项目列表</a></nav>
   </header>
   <main class="case-main" id="main">
-    <section class="case-section case-hero">
+    <section class="case-section case-hero stream-case-hero">
       <div>
         <p class="eyebrow">模型审计 · 评论文本分析</p>
         <h1>流媒体留存模型审计</h1>
-        <p class="lead">合成流失任务的 AUC 接近满分。用特征消融和阈值误差定位分数来源，再用独立的真实评论分析用户遇到的订阅和体验问题。</p>
-        <div class="metric-row">
-          <span><b>0.998 → 0.649</b> AUC 消融</span>
-          <span><b>1,500</b> 留出记录</span>
-          <span><b>140,433</b> 应用评论</span>
+        <p class="lead">两套数据回答两个问题。合成流失数据用来审计模型分数，真实应用评论用来排查订阅和使用体验。</p>
+        <div class="stream-tracks">
+          <a href="#evidence">
+            <strong>合成流失模型审计 ↓</strong>
+            <span>1,500 条留出记录 · 检查高分来自哪些特征</span>
+          </a>
+          <a href="#reviews">
+            <strong>真实应用评论分析 ↓</strong>
+            <span>140,433 条公开评论 · 识别用户遇到的问题</span>
+          </a>
         </div>
-        <div class="hero-actions">
-          <a class="button primary" href="#evidence">看验证结果 ↓</a>
-          <a class="button secondary" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics">源代码 ↗</a>
-        </div>
+        <a class="text-link stream-hero-source" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics">源代码 ↗</a>
       </div>
-      <figure>
-        <img src="assets/nus/streaming-sentiment-agreement.png" alt="VADER 文本情感标签与评论星级标签的一致性矩阵" decoding="async">
-        <figcaption>应用评论轨道独立使用。VADER 与星级代理的一致率为 61.20%。</figcaption>
+      <figure class="stream-auc-figure" aria-labelledby="stream-auc-title">
+        <p class="stream-figure-kicker">同一合成留出集</p>
+        <h2 id="stream-auc-title">移除两项行为特征后，AUC 降至 0.649</h2>
+        <div class="stream-auc-row">
+          <span>保留观看时长和登录间隔</span><strong>0.998</strong>
+          <div class="stream-auc-track" aria-hidden="true"><span style="--auc: 99.8%"></span></div>
+        </div>
+        <div class="stream-auc-row">
+          <span>移除这两项特征</span><strong>0.649</strong>
+          <div class="stream-auc-track" aria-hidden="true"><span style="--auc: 64.9%"></span></div>
+        </div>
+        <div class="stream-auc-scale" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+        <figcaption>这次比较用于检查分数对行为字段的依赖。合成数据缺少时间戳，字段在实际评分时是否可用仍待确认。</figcaption>
       </figure>
     </section>
     <section class="case-section" id="evidence">
@@ -49,13 +62,14 @@
     </section>
 
     <section class="case-section" id="threshold">
-      <h2>0.5 阈值漏掉了谁</h2>
+      <h2>0.5 阈值下的漏报与误报</h2>
       <p>从公开混淆矩阵重算准确率、精确率、召回率和 F1，与模型指标表逐一核对。这个留出集的流失比例为 50.27%，是平均精确率的无技能基线。</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="流失分类阈值误差表">
         <table class="evidence-table">
           <thead><tr><th scope="col">指标</th><th scope="col">分子 / 分母</th><th scope="col">估计</th><th scope="col">95% Wilson 区间</th></tr></thead>
           <tbody>
             <tr><th scope="row">召回率</th><td>736 / 754</td><td>97.61%</td><td>96.26–98.48%</td></tr>
+            <tr><th scope="row">漏报率</th><td>18 / 754</td><td>2.39%</td><td>1.52–3.74%</td></tr>
             <tr><th scope="row">误报率</th><td>19 / 746</td><td>2.55%</td><td>1.64–3.94%</td></tr>
           </tbody>
         </table>
@@ -67,9 +81,10 @@
     <section class="case-section" id="reviews">
       <h2>独立评论分析给出排查优先级</h2>
       <p>对 140,433 条真实应用评论计算 VADER 情感，并与星级代理比较。两者一致率 61.20%，Cohen’s κ 为 0.357。低星评论比较 LDA 与 NMF 的 k=4–10 候选，选择 NMF k=7。</p>
-      <div class="case-figure-grid">
-        <figure><img src="assets/nus/netflix-topics.png" alt="七个 NMF 评论主题的负向反馈贡献" loading="lazy" decoding="async"><figcaption>原运行中，订阅和账单贡献 23.33% 的负向评论。</figcaption></figure>
-        <figure><img src="assets/nus/streaming-topic-sentiment.png" alt="各主题对应的 VADER 情感分布" loading="lazy" decoding="async"><figcaption>原运行中，主题与情感的 Cramér’s V 为 0.139。</figcaption></figure>
+      <div class="case-figure-grid stream-review-figures">
+        <figure><img src="assets/nus/streaming-sentiment-agreement.png" alt="VADER 文本情感标签与评论星级标签的一致性矩阵" loading="lazy" decoding="async"><figcaption>真实评论 · VADER 与星级代理的一致率为 61.20%。</figcaption></figure>
+        <figure><img src="assets/nus/netflix-topics.png" alt="七个 NMF 评论主题的负向反馈贡献" loading="lazy" decoding="async"><figcaption>原运行 · 订阅和账单占当时低星语料全部 VADER 负向评论的 23.33%。</figcaption></figure>
+        <figure><img src="assets/nus/streaming-topic-sentiment.png" alt="各主题对应的 VADER 情感分布" loading="lazy" decoding="async"><figcaption>原运行 · 主题与情感的 Cramér’s V 为 0.139。</figcaption></figure>
       </div>
       <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics/blob/0b556c1d044e9378b5f11cb1f421da7831052527/results/topic_model_comparison.csv">LDA 与 NMF 对照</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics/blob/0b556c1d044e9378b5f11cb1f421da7831052527/EXPERIMENT_DESIGN.md">支付恢复实验设计</a></p>
     </section>
@@ -82,6 +97,7 @@
         <li><b>图表</b>单独显示未分配组。负向贡献占比的分母为同一语料内的全部 VADER 负向评论。</li>
         <li><b>统计检验</b>只使用已经分配主题的评论。月度覆盖率只纳入能解析时间戳的评论，并记录排除数量。</li>
       </ul>
+      <p class="case-callout"><b>合成测试示例</b> <code>xylophone zephyr</code> 未命中样例词表，LDA 和 NMF 均标记为「未分配」。</p>
       <p>合成样例已用拟合后的 LDA 和 NMF 验证。上方图表来自原运行，实际有多少原始评论受影响，需要用对应的语料快照重跑。</p>
       <p><a class="text-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics/blob/ad24bc6fc4efa4fc858340c4dc837ba1f4a4b8ca/src/topic_assignment.py">分配与覆盖率代码 ↗</a> · <a class="text-link" href="https://github.com/lincoln3079938241-coder/streaming-retention-analytics/blob/ad24bc6fc4efa4fc858340c4dc837ba1f4a4b8ca/tests/test_topic_assignment.py">查看合成回归测试 ↗</a></p>
     </section>
